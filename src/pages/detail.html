@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Laporan</title>
+    <link rel="stylesheet" href="../assets/css/detail.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <img
+        src="https://w7.pngwing.com/pngs/851/840/png-transparent-black-graduation-hat-illustration-square-academic-cap-computer-icons-graduation-ceremony-toga-angle-black-academic-degree.png"
+        alt="Logo kampus"
+      >
+
+      <p>
+        APLIKASI TEMUAN BARANG<br>
+        HILANG DI LINGKUNGAN<br>
+        KAMPUS
+      </p>
+    </div>
+
+    <nav>
+        
+  <a href="dashboard.html">
+    <i class="fa-solid fa-house"></i>
+    <span>Dashboard</span>
+  </a>
+
+  <a href="tambah-laporan.html">
+    <i class="fa-solid fa-file-circle-plus"></i>
+    <span>Tambah Laporan</span>
+  </a>
+
+  <a href="daftar-laporan.html">
+    <i class="fa-solid fa-clipboard-list"></i>
+    <span>Daftar Laporan</span>
+  </a>
+
+  <a href="detail.html" class="aktif">
+    <i class="fa-solid fa-file-circle-check"></i>
+    <span>Detail</span>
+  </a>
+
+  <a href="admin-laporan.html">
+    <i class="fa-solid fa-table-cells-large"></i>
+    <span>Admin/Laporan</span>
+  </a>
+
+  <a href="login.html">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    <span>Logout</span>
+  </a>
+</nav>
+
+  </aside>
+
+  <!-- Bagian utama -->
+  <main class="konten">
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+      <input
+        type="search"
+        id="pencarian"
+        placeholder="Cari barang atau laporan..."
+      >
+
+       <!-- LETAKKAN KODE ADMIN DI SINI -->
+  <div class="navbar-kanan">
+
+    <button
+      type="button"
+      class="tombol-notifikasi"
+      id="tombolNotifikasi"
+    >
+      <i class="fa-regular fa-bell"></i>
+    </button>
+
+    <div class="akun-admin">
+
+      <button
+        type="button"
+        class="tombol-admin"
+        id="tombolAdmin"
+      >
+        <i class="fa-solid fa-circle-user"></i>
+        <span>Admin</span>
+        <span class="panah">⌄</span>
+      </button>
+
+      <div class="menu-admin" id="menuAdmin">
+        <a href="profil-admin.html">Profil Admin</a>
+        <a href="login.html">Logout</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+    <!-- Judul halaman -->
+    <h1>Detail</h1>
+
+    <p class="breadcrumb">
+      Beranda &gt; Daftar laporan &gt; Detail
+    </p>
+
+    <!-- Isi detail laporan -->
+    <div class="isi-detail">
+
+      <!-- Informasi lengkap -->
+      <section class="informasi">
+
+        <div class="judul-informasi">
+          <span>Informasi Lengkap</span>
+
+          <span class="jenis-barang">Barang Hilang</span>
+        </div>
+
+        <div class="baris">
+          <span>Nama Barang</span>
+          <span>Dompet</span>
+        </div>
+
+        <div class="baris">
+          <span>Kategori</span>
+          <span>Tas dan dompet</span>
+        </div>
+
+        <div class="baris">
+          <span>Tanggal</span>
+          <span>05/10/2026</span>
+        </div>
+
+        <div class="baris">
+          <span>Lokasi</span>
+          <span>Gedung TA - lantai 1</span>
+        </div>
+
+        <div class="baris ciri">
+          <span>Ciri-ciri barang</span>
+          <span>Warna hitam,<br>ada gantungan<br>kunci kecil</span>
+        </div>
+
+        <hr>
+
+        <!-- Data pelapor -->
+        <p class="judul-pelapor">Data Pelapor</p>
+
+        <div class="baris">
+          <span>Nama</span>
+          <span>Nama pelapor</span>
+        </div>
+
+        <div class="baris">
+          <span>NIM</span>
+          <span>0000000000</span>
+        </div>
+
+        <div class="baris">
+          <span>Kontak</span>
+          <span id="kontakPelapor">08xxx-xxxx-xxxx</span>
+        </div>
+
+        <!-- Tombol -->
+        <div class="tombol-bawah">
+
+          <button id="tombolHubungi">
+            Hubungi Pelapor
+          </button>
+
+          <button id="tombolKembali" class="tombol-kembali">
+            Kembali
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- Status laporan -->
+      <section class="status-laporan">
+
+        <p>Status laporan</p>
+
+        <select id="statusLaporan">
+          <option value="Dicari" selected>Dicari</option>
+          <option value="Dilaporkan">Dilaporkan</option>
+          <option value="Dicocokkan">Dicocokkan</option>
+          <option value="Diklaim">Diklaim</option>
+          <option value="Selesai">Selesai</option>
+        </select>
+
+        <label>
+          <input type="radio" name="status" value="Dilaporkan">
+          Dilaporkan
+        </label>
+
+        <label>
+          <input type="radio" name="status" value="Dicocokkan">
+          Dicocokkan
+        </label>
+
+        <label>
+          <input type="radio" name="status" value="Diklaim">
+          Diklaim
+        </label>
+
+        <label>
+          <input type="radio" name="status" value="Selesai">
+          Selesai
+        </label>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <script src="../assets/js/detail.js"></script>
+
+</body>
+</html>
+</body>
+</html>

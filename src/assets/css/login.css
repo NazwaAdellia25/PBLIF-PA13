@@ -1,0 +1,123 @@
+/* Pengaturan halaman */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Kotak login */
+.login-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 380px;
+    padding: 30px;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+/* Logo */
+.logo {
+    font-size: 40px;
+    color: #172033;
+    margin-bottom: 15px;
+}
+
+/* Judul */
+h1 {
+    font-size: 24px;
+    color: #172033;
+    margin-bottom: 12px;
+}
+
+/* Deskripsi */
+.description {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #666666;
+    margin-bottom: 25px;
+}
+
+/* Input username dan password */
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #888888;
+    border-radius: 7px;
+    padding: 0 12px;
+    margin-bottom: 15px;
+    height: 45px;
+}
+
+.input-icon {
+    font-size: 16px;
+    color: #172033;
+    margin-right: 12px;
+}
+
+.input-group input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+/* Tombol lihat password */
+.toggle-password {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #172033;
+    font-size: 16px;
+}
+
+/* Tombol login */
+button[type="submit"] {
+    width: 100%;
+    height: 43px;
+    margin-top: 10px;
+    background-color: #172033;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #263650;
+}
+
+/* Pesan dari JavaScript */
+#loginMessage {
+    font-size: 9px;
+    margin-top: 5px;
+    color: blue;
+    line-height: 1.3;
+    text-align: center;
+}
+
+/* Tampilan HP */
+@media (max-width: 420px) {
+    .login-container {
+        padding: 24px 20px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+}
