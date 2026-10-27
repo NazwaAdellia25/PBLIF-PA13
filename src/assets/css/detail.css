@@ -7,8 +7,8 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
   font-size: 13px;
-  color: #111;
-  background-color: white;
+  color: #000;
+  background-color: #fff;
 }
 
 /* Sidebar */
@@ -16,25 +16,25 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-  width: 218px;
+  width: 214px;
   height: 100vh;
   border: 1px solid #777;
   background-color: white;
 }
 
-/* Logo dan nama aplikasi */
+/* Logo aplikasi */
 .logo {
-  height: 81px;
+  height: 75px;
   display: flex;
   align-items: center;
-  padding: 10px 15px;
-  border-bottom: 1px solid #777;
   gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #000000;
 }
 
 .logo img {
-  width: 45px;
-  height: 45px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
 }
 
@@ -45,18 +45,26 @@ body {
 
 /* Menu sidebar */
 nav {
-  padding: 10px 14px;
+  padding: 16px 12px;
 }
 
 nav a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 15px;
   padding: 8px 5px;
   margin-bottom: 10px;
   border: 1px solid transparent;
   border-radius: 5px;
-  color: #111;
+  color: #000000;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 12px;
+}
+
+nav a i {
+  width: 20px;
+  font-size: 19px;
+  text-align: center;
 }
 
 nav a:hover {
@@ -69,25 +77,47 @@ nav a.aktif {
 
 /* Konten utama */
 .konten {
-  margin-left: 218px;
-  padding: 18px 12px;
+  margin-left: 214px;
+  padding: 12px 20px 30px;
 }
 
-/* Navbar atas */
+/* Navbar */
 .navbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 15px;
-  width: 100%;
   margin-bottom: 14px;
+}
+
+/* Kolom pencarian */
+.pencarian {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 10px;
+  height: 33px;
+  padding: 0 12px;
+  border: 1px solid #777;
+  border-radius: 7px;
+}
+
+.pencarian i {
+  font-size: 14px;
+}
+
+.pencarian input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 12px;
 }
 
 /* Bagian kanan navbar */
 .navbar-kanan {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
 }
 
 .tombol-notifikasi {
@@ -104,29 +134,30 @@ nav a.aktif {
 .tombol-admin {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 5px;
+  gap: 7px;
+  padding: 4px;
   border: none;
   background: transparent;
+  font-size: 12px;
   cursor: pointer;
-  font-size: 15px;
 }
 
 .tombol-admin i {
-  font-size: 24px;
+  font-size: 22px;
 }
 
+/* Dropdown Admin */
 .menu-admin {
   display: none;
   position: absolute;
   top: 100%;
   right: 0;
-  width: 150px;
-  margin-top: 8px;
-  background: white;
+  width: 140px;
+  margin-top: 5px;
   border: 1px solid #ccc;
   border-radius: 5px;
-  box-shadow: 0 3px 8px #ddd;
+  background-color: white;
+  box-shadow: 0 2px 5px #ddd;
   z-index: 10;
 }
 
@@ -143,21 +174,6 @@ nav a.aktif {
 
 .menu-admin a:hover {
   background-color: #f2f2f2;
-}
-.navbar input {
-  width: 60%;
-  height: 33px;
-  padding: 8px;
-  border: 1px solid #777;
-  border-radius: 6px;
-  font-size: 12px;
-}
-
-.admin {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
 }
 
 /* Judul dan breadcrumb */
