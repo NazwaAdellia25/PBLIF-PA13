@@ -118,13 +118,20 @@ nav a.aktif {
   display: flex;
   align-items: center;
   gap: 12px;
+  position: relative;
+  z-index: 20;
+}
+
+.tombol-notifikasi,
+.tombol-admin {
+  border: none;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
 }
 
 .tombol-notifikasi {
-  border: none;
-  background: transparent;
   font-size: 20px;
-  cursor: pointer;
 }
 
 .akun-admin {
@@ -136,10 +143,7 @@ nav a.aktif {
   align-items: center;
   gap: 7px;
   padding: 4px;
-  border: none;
-  background: transparent;
   font-size: 12px;
-  cursor: pointer;
 }
 
 .tombol-admin i {
@@ -150,15 +154,15 @@ nav a.aktif {
 .menu-admin {
   display: none;
   position: absolute;
-  top: 100%;
+  top: calc(100% + 5px);
   right: 0;
   width: 140px;
-  margin-top: 5px;
   border: 1px solid #ccc;
   border-radius: 5px;
-  background-color: white;
-  box-shadow: 0 2px 5px #ddd;
-  z-index: 10;
+  background-color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  overflow: hidden;
 }
 
 .menu-admin.aktif {
@@ -170,6 +174,7 @@ nav a.aktif {
   padding: 10px;
   color: #111;
   text-decoration: none;
+  font-size: 12px;
 }
 
 .menu-admin a:hover {
