@@ -126,8 +126,6 @@ nav a.aktif {
   display: flex;
   align-items: center;
   gap: 12px;
-  position: relative;
-  z-index: 20;
 }
 
 .tombol-notifikasi,
@@ -158,19 +156,19 @@ nav a.aktif {
   font-size: 22px;
 }
 
-/* Dropdown Admin */
+/* Dropdown admin */
 .menu-admin {
   display: none;
   position: absolute;
-  top: calc(100% + 5px);
+  top: 100%;
   right: 0;
   width: 140px;
+  margin-top: 5px;
   border: 1px solid #ccc;
   border-radius: 5px;
-  background-color: #fff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-  z-index: 1000;
-  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 5px #ddd;
+  z-index: 10;
 }
 
 .menu-admin.aktif {
@@ -182,12 +180,12 @@ nav a.aktif {
   padding: 10px;
   color: #111;
   text-decoration: none;
-  font-size: 12px;
 }
 
 .menu-admin a:hover {
-  background-color: #f2f2f2;
+  background: #f2f2f2;
 }
+
 /* Judul halaman */
 .judul-halaman {
   margin: 0 0 30px;
@@ -623,6 +621,7 @@ tbody tr:last-child td {
   .logout-icon {
     font-size: 45px;
     margin-bottom: 16px;
+  }
 
   .logout-card h1 {
     font-size: 20px;
