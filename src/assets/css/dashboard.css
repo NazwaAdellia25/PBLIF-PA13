@@ -78,7 +78,7 @@ nav a.aktif {
 /* Konten utama */
 .konten {
   margin-left: 214px;
-  padding: 12px 20px 30px;
+  padding: 31px 20px 30px;
 }
 
 /* Navbar */
@@ -298,65 +298,13 @@ td {
   font-weight: normal;
 }
 
-body {
-  background-color: white;
-  font-family: Arial, sans-serif;
-}
-
-.sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 214px;
-  height: 100vh;
-  border: 1px solid black;
-}
-
-.konten {
-  margin-left: 214px;
-  padding: 12px 20px;
-}
-.ditemukan {
-  color: #111;
-}
-
-.diproses {
-  color: #111;
-}
-
-/* Pesan jika laporan tidak ditemukan */
-#pesanKosong {
-  display: none;
-  padding: 10px;
-  margin: 0;
-  text-align: center;
-}
-
-/* Tampilan layar kecil */
 @media (max-width: 750px) {
-  .sidebar {
-    width: 170px;
-  }
-
   .konten {
-    margin-left: 170px;
     padding: 12px;
   }
 
   .ringkasan {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-  }
-
-  .navbar {
-    flex-wrap: wrap;
-  }
-
-  .pencarian {
-    flex-basis: 100%;
-  }
-
-  .navbar-kanan {
-    margin-left: auto;
   }
 }

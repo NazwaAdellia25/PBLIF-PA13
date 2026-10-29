@@ -78,7 +78,7 @@ nav a.aktif {
 /* Konten utama */
 .konten {
   margin-left: 214px;
-  padding: 12px 20px 30px;
+  padding: 31px 20px 30px;
 }
 
 /* Navbar */
@@ -314,35 +314,24 @@ button {
   margin: 0 5px 0 0;
 }
 
-/* Tampilan layar kecil */
-@media (max-width: 700px) {
-  .sidebar {
-    width: 145px;
+@media (max-width: 750px) {
+  .konten {
+    margin-left: 214px;
+    padding: 12px;
   }
 
-  .konten {
-    margin-left: 145px;
-    padding: 12px 8px;
+  .sidebar {
+    width: 214px;
   }
 
   .isi-detail {
     flex-direction: column;
     gap: 15px;
+    padding: 0;
   }
 
-  .informasi {
-    width: 100%;
-  }
-
+  .informasi,
   .status-laporan {
-    width: 100%;
-  }
-
-  .navbar {
-    flex-wrap: wrap;
-  }
-
-  .navbar input {
     width: 100%;
   }
 }
