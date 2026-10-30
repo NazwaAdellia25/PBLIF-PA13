@@ -8,7 +8,7 @@ body {
   font-family: Arial, sans-serif;
   font-size: 13px;
   color: #000;
-  background-color: #fff;
+  background-color: #f4f7fc;
 }
 
 /* Sidebar */
@@ -19,7 +19,7 @@ body {
   width: 214px;
   height: 100vh;
   border: 1px solid #777;
-  background-color: white;
+  background-color: #b0c4de;
 }
 
 /* Logo aplikasi */
@@ -29,13 +29,15 @@ body {
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  border-bottom: 1px solid #000000;
+  border-bottom: 1px solid #000;
 }
 
 .logo img {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 100%;
+ flex-shrink: 0;
 }
 
 .logo p {
@@ -68,11 +70,13 @@ nav a i {
 }
 
 nav a:hover {
-  background-color: #f2f2f2;
+  background-color: #edf4ff;
 }
 
 nav a.aktif {
-  border-color: #555;
+  background-color: #dcecff;
+  border-color: #b6d4fe;
+  color: #1959a6;
 }
 
 /* Konten utama */
@@ -98,7 +102,7 @@ nav a.aktif {
   gap: 10px;
   height: 33px;
   padding: 0 12px;
-  border: 1px solid #777;
+  border: 1px solid #cbdcf2;
   border-radius: 7px;
 }
 
@@ -202,9 +206,12 @@ nav a.aktif {
 .kartu {
   min-height: 112px;
   padding: 12px 5px;
-  border: 1px solid #111;
-  border-radius: 16px;
+  border: 1px solid #dce6f2;
+  border-top: 4px solid #3984e8;
+  border-radius: 12px;
+  background-color: white;
   text-align: center;
+  box-shadow: 0 3px 10px rgba(40, 90, 150, 0.06);
 }
 
 .kartu i {
@@ -279,6 +286,8 @@ td {
 
 th {
   font-size: 12px;
+  background-color: #eaf2ff;
+  color: #24476b;
 }
 
 td {
@@ -291,20 +300,213 @@ td {
   display: inline-block;
   min-width: 72px;
   padding: 3px 6px;
-  border: 1px solid #555;
+  border: 1px solid #cbdcf2;
   border-radius: 4px;
-  background-color: white;
   font-size: 11px;
   font-weight: normal;
 }
 
+/* Pengaturan dasar semua status */
+.status {
+  display: inline-block;
+  min-width: 72px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Status Ditemukan: hijau */
+.status.ditemukan {
+  background-color: #d1fae5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+/* Status Diproses: oranye */
+.status.diproses {
+  background-color: #fef3c7;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+
+/* Tampilan layar kecil */
 @media (max-width: 750px) {
+  .sidebar {
+    width: 170px;
+  }
+
   .konten {
+    margin-left: 170px;
     padding: 12px;
   }
 
   .ringkasan {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .pencarian {
+    flex-basis: 100%;
+  }
+
+  .navbar-kanan {
+    margin-left: auto;
+  }
+
+  .filter-bar {
+    flex-wrap: wrap;
+  }
+
+  .filter-bar select {
+    flex: 1 1 30%;
+  }
+
+  .admin-grid {
+    gap: 12px;
+  }
+
+  .admin-card {
+    min-height: 130px;
+  }
+
+  .logout-actions {
+    gap: 12px;
+  }
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+  .sidebar {
+    width: 70px;
+  }
+
+  .logo {
+    height: 75px;
+    justify-content: center;
+    padding: 6px;
+  }
+
+  .logo p,
+  nav a span {
+    display: none;
+  }
+
+  .logo img {
+    width: 36px;
+    height: 36px;
+  }
+
+  nav {
+    padding: 12px 6px;
+  }
+
+  nav a {
+    justify-content: center;
+    padding: 8px 2px;
+  }
+
+  nav a i {
+    font-size: 19px;
+  }
+
+  .konten {
+    margin-left: 70px;
+    padding: 10px;
+  }
+
+  .navbar {
+    gap: 10px;
+  }
+
+  .pencarian {
+    height: 33px;
+  }
+
+  .judul-halaman {
+    margin-bottom: 24px;
+  }
+
+  .judul-halaman h1 {
+    font-size: 20px;
+  }
+
+  .judul-halaman p {
+    font-size: 11px;
+  }
+
+  .filter-bar select {
+    flex: 1 1 100%;
+  }
+
+  .filter-bar .btn {
+    width: 100%;
+  }
+
+  .tabel-container table {
+    min-width: 720px;
+  }
+
+  .admin-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .admin-card {
+    min-height: 130px;
+  }
+
+  .admin-card > i {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .admin-card h2 {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .admin-card p {
+    font-size: 12px;
+  }
+
+  .logout-page {
+    padding: 12px;
+  }
+
+  .logout-card {
+    min-height: 300px;
+    padding: 20px;
+  }
+
+  .logout-icon {
+    font-size: 45px;
+    margin-bottom: 16px;
+  }
+
+  .logout-card h1 {
+    font-size: 20px;
+  }
+
+  .logout-card p {
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .logout-actions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .logout-actions .btn {
+    font-size: 12px;
+    height: 34px;
   }
 }

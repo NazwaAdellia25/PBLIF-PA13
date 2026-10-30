@@ -48,3 +48,40 @@ document.addEventListener("click", function (event) {
 tombolNotifikasi.addEventListener("click", function () {
   alert("Belum ada notifikasi baru.");
 });
+
+// Menghitung jumlah laporan pada kartu Dashboard
+function perbaruiKartu() {
+  // Mengambil data laporan dari localStorage
+  const dataLaporan = JSON.parse(
+    localStorage.getItem("daftarLaporan")
+  ) || [];
+
+  // Menghitung barang hilang
+  const jumlahHilang = dataLaporan.filter(function (laporan) {
+    return laporan.tipe === "Hilang";
+  }).length;
+
+  // Menghitung barang ditemukan
+  const jumlahDitemukan = dataLaporan.filter(function (laporan) {
+    return laporan.tipe === "Ditemukan";
+  }).length;
+
+  // Menghitung laporan yang masih diproses
+  const jumlahProses = dataLaporan.filter(function (laporan) {
+    return laporan.status !== "Selesai";
+  }).length;
+
+  // Menghitung laporan yang sudah selesai
+  const jumlahSelesai = dataLaporan.filter(function (laporan) {
+    return laporan.status === "Selesai";
+  }).length;
+
+  // Memperbarui angka pada kartu Dashboard
+  document.getElementById("jumlahHilang").textContent = jumlahHilang;
+  document.getElementById("jumlahDitemukan").textContent = jumlahDitemukan;
+  document.getElementById("jumlahProses").textContent = jumlahProses;
+  document.getElementById("jumlahSelesai").textContent = jumlahSelesai;
+}
+
+// Menjalankan penghitung saat Dashboard dibuka
+perbaruiKartu();

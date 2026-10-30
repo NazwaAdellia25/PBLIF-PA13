@@ -45,4 +45,48 @@ pilihanStatus.forEach(function (radio) {
   radio.addEventListener("change", function () {
     statusLaporan.value = radio.value;
   });
+  // Mengambil data laporan dari localStorage
+const dataLaporan = JSON.parse(
+  localStorage.getItem("daftarLaporan")
+) || [];
+
+// Mengambil ID laporan yang dipilih
+const idLaporan = new URLSearchParams(
+  window.location.search
+).get("id");
+
+// Mencari laporan berdasarkan ID
+const laporanDipilih = dataLaporan.find(function (laporan) {
+  return String(laporan.id) === idLaporan;
+});
+
+// Menampilkan informasi laporan
+if (laporanDipilih) {
+  document.getElementById("tipeBarang").textContent =
+    "Barang " + laporanDipilih.tipe;
+
+  document.getElementById("namaBarang").textContent =
+    laporanDipilih.namaBarang;
+
+  document.getElementById("kategoriBarang").textContent =
+    laporanDipilih.kategori;
+
+  document.getElementById("tanggalBarang").textContent =
+    laporanDipilih.tanggal;
+
+  document.getElementById("lokasiBarang").textContent =
+    laporanDipilih.lokasi;
+
+  document.getElementById("ciriBarang").textContent =
+    laporanDipilih.ciriBarang;
+
+  document.getElementById("namaPelapor").textContent =
+    laporanDipilih.namaPelapor;
+
+  document.getElementById("nimPelapor").textContent =
+    laporanDipilih.nim;
+
+  document.getElementById("kontakPelapor").textContent =
+    laporanDipilih.kontak;
+}
 });

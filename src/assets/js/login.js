@@ -4,6 +4,8 @@ const passwordInput = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
 const eyeIcon = document.getElementById("eyeIcon");
 const message = document.getElementById("message");
+const forgotPassword = document.getElementById("forgotPassword");
+const forgotMessage = document.getElementById("forgotMessage");
 
 // Menampilkan atau menyembunyikan password
 togglePassword.addEventListener("click", function () {
@@ -36,6 +38,8 @@ togglePassword.addEventListener("click", function () {
 loginForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
+    message.textContent = "";
+
     const username =
         document.getElementById("username").value.trim();
 
@@ -49,6 +53,17 @@ loginForm.addEventListener("submit", function (event) {
         return;
     }
 
+
     message.textContent =
-        "Form berhasil diperiksa.";
+    "Form berhasil diperiksa.";
+
+window.location.href = "dashboard.html";
+});
+
+forgotPassword.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    forgotMessage.textContent =
+        "Silakan hubungi administrator sistem untuk membantu pemulihan password.";
+
 });

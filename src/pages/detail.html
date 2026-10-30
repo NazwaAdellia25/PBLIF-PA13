@@ -13,7 +13,7 @@
 
     <div class="logo">
       <img
-        src="https://w7.pngwing.com/pngs/851/840/png-transparent-black-graduation-hat-illustration-square-academic-cap-computer-icons-graduation-ceremony-toga-angle-black-academic-degree.png"
+        src="../assets/img/logo.png"
         alt="Logo kampus"
       >
 
@@ -126,32 +126,32 @@
         <div class="judul-informasi">
           <span>Informasi Lengkap</span>
 
-          <span class="jenis-barang">Barang Hilang</span>
+          <span class="jenis-barang" id="tipebarang">Barang Hilang</span>
         </div>
 
         <div class="baris">
           <span>Nama Barang</span>
-          <span>Dompet</span>
+          <span id="namaBarang">Dompet</span>
         </div>
 
         <div class="baris">
           <span>Kategori</span>
-          <span>Tas dan dompet</span>
+          <span id="kategoriBarang">Tas dan dompet</span>
         </div>
 
         <div class="baris">
           <span>Tanggal</span>
-          <span>05/10/2026</span>
+          <span id="tanggalBarang">05/10/2026</span>
         </div>
 
         <div class="baris">
           <span>Lokasi</span>
-          <span>Gedung TA - lantai 1</span>
+          <span id="lokasiBarang">Gedung TA - lantai 1</span>
         </div>
 
         <div class="baris ciri">
           <span>Ciri-ciri barang</span>
-          <span>Warna hitam,<br>ada gantungan<br>kunci kecil</span>
+          <span id="ciriBarang">Warna hitam, ada gantungan kunci kecil</span>
         </div>
 
         <hr>
@@ -160,13 +160,13 @@
         <p class="judul-pelapor">Data Pelapor</p>
 
         <div class="baris">
-          <span>Nama</span>
-          <span>Nama pelapor</span>
+           <span>Nama</span>
+           <span id="namaPelapor">Nama pelapor</span>
         </div>
 
         <div class="baris">
-          <span>NIM</span>
-          <span>0000000000</span>
+            <span>NIM</span>
+            <span id="nimPelapor">0000000000</span>
         </div>
 
         <div class="baris">
@@ -195,31 +195,30 @@
         <p>Status laporan</p>
 
         <select id="statusLaporan">
-          <option value="Dicari" selected>Dicari</option>
-          <option value="Dilaporkan">Dilaporkan</option>
-          <option value="Dicocokkan">Dicocokkan</option>
-          <option value="Diklaim">Diklaim</option>
-          <option value="Selesai">Selesai</option>
+          <option value="Aktif" selected>Aktif</option>
+          <option value="Ditemukan">Ditemukan</option>
+          <option value="Dikembalikan">Dikembalikan</option>
+          <option value="Ditutup">Ditutup</option>
         </select>
 
         <label>
-          <input type="radio" name="status" value="Dilaporkan">
-          Dilaporkan
+          <input type="radio" name="status" value="Aktif">
+          Aktif
         </label>
 
         <label>
-          <input type="radio" name="status" value="Dicocokkan">
-          Dicocokkan
+          <input type="radio" name="status" value="Ditemukan">
+          Ditemukan
         </label>
 
         <label>
-          <input type="radio" name="status" value="Diklaim">
-          Diklaim
+          <input type="radio" name="status" value="Dikembalikan">
+          Dikembalikan
         </label>
 
         <label>
-          <input type="radio" name="status" value="Selesai">
-          Selesai
+          <input type="radio" name="status" value="Ditutup">
+          Ditutup
         </label>
 
       </section>
