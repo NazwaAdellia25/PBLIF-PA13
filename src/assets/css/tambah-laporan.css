@@ -292,7 +292,7 @@ nav a.aktif {
 
 .tombol-form button {
   padding: 8px 15px;
-  border: 1px solid #111;
+  border: 1px solid black;
   border-radius: 5px;
   background-color: white;
   cursor: pointer;

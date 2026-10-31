@@ -1,3 +1,4 @@
+
 // Mengambil elemen HTML
 const pencarian = document.getElementById("pencarian");
 const daftarLaporan = document.getElementById("daftarLaporan");

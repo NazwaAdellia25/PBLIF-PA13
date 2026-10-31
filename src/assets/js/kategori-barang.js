@@ -25,7 +25,7 @@ const dataAwal = [
         id: 2,
         nama: "Aksesori",
         keterangan: "Jam tangan, kacamata, tas, dan perhiasan.",
-        jumlah: 8
+        jumlah: 3
     },
     {
         id: 3,

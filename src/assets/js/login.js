@@ -1,3 +1,4 @@
+
 // Mengambil elemen dari HTML
 const loginForm = document.getElementById("loginForm");
 const passwordInput = document.getElementById("password");
