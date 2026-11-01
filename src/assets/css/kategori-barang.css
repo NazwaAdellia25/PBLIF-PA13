@@ -1,3 +1,16 @@
+/* Palet warna disamakan dengan navbar dan sidebar */
+:root {
+  --warna-sidebar: #b0c4de;
+  --warna-utama: #1959a6;
+  --warna-utama-hover: #10427c;
+  --warna-aktif: #dcecff;
+  --warna-hover: #edf4ff;
+  --warna-border: #b6d4fe;
+  --warna-border-lembut: #cbdcf2;
+  --warna-teks: #000000;
+  --warna-latar: #f4f7fc;
+}
+
 /* Pengaturan dasar */
 * {
   box-sizing: border-box;
@@ -7,8 +20,8 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
   font-size: 13px;
-  color: #000;
-  background-color: #f4f7fc;
+  color: var(--warna-teks);
+  background-color: var(--warna-latar);
 }
 
 /* Sidebar */
@@ -18,8 +31,8 @@ body {
   left: 0;
   width: 214px;
   height: 100vh;
-  border: 1px solid #777;
-  background-color: #b0c4de;
+  border: 1px solid var(--warna-border);
+  background-color: var(--warna-sidebar);
 }
 
 /* Logo aplikasi */
@@ -29,7 +42,7 @@ body {
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  border-bottom: 1px solid #000;
+  border-bottom: 1px solid var(--warna-border);
 }
 
 .logo img {
@@ -70,13 +83,13 @@ nav a i {
 }
 
 nav a:hover {
-  background-color: #edf4ff;
+  background-color: var(--warna-hover);
 }
 
 nav a.aktif {
-  background-color: #dcecff;
-  border-color: #b6d4fe;
-  color: #1959a6;
+  background-color: var(--warna-aktif);
+  border-color: var(--warna-border);
+  color: var(--warna-utama);
 }
 
 /* Konten utama */
@@ -102,8 +115,9 @@ nav a.aktif {
   gap: 10px;
   height: 33px;
   padding: 0 12px;
-  border: 1px solid #cbdcf2;
+  border: 1px solid var(--warna-border-lembut);
   border-radius: 7px;
+  background-color: #ffffff;
 }
 
 .pencarian i {
@@ -230,7 +244,7 @@ nav a.aktif {
     gap: 10px;
     border: none;
     border-radius: 9px;
-    background-color: #1555a0;
+    background-color: var(--warna-utama);
     color: white;
     font-size: 14px;
     cursor: pointer;
@@ -238,14 +252,14 @@ nav a.aktif {
 }
 
 .tombol-tambah:hover {
-    background-color: #10427c;
+    background-color: var(--warna-utama-hover);
 }
 
 /* TABEL */
 .tabel-wrapper {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid #cbdcf2;
+    border: 1px solid var(--warna-border-lembut);
     border-radius: 11px;
     background-color: white;
 }
@@ -258,13 +272,13 @@ table {
 }
 
 thead {
-    background-color: #eaf1fa;
+    background-color: var(--warna-aktif);
 }
 
 th,
 td {
     padding: 20px 15px;
-    border-bottom: 1px solid #dce5f0;
+    border-bottom: 1px solid var(--warna-border-lembut);
     line-height: 1.5;
 }
 
@@ -282,7 +296,7 @@ tbody tr:last-child td {
 }
 
 tbody tr:hover {
-    background-color: #f7faff;
+    background-color: #f4f8fe;
 }
 
 th:first-child,
@@ -324,8 +338,8 @@ td:last-child {
 }
 
 .tombol-edit {
-    border: 1px solid #a8bfdc;
-    color: #31557f;
+    border: 1px solid var(--warna-border);
+    color: var(--warna-utama);
 }
 
 .tombol-hapus {
@@ -334,7 +348,7 @@ td:last-child {
 }
 
 .tombol-edit:hover {
-    background-color: #edf4ff;
+    background-color: var(--warna-hover);
 }
 
 .tombol-hapus:hover {
@@ -415,7 +429,7 @@ td:last-child {
 
 .form-group input:focus,
 .form-group textarea:focus {
-    border-color: #1555a0;
+    border-color: var(--warna-utama);
 }
 
 .form-group textarea {
@@ -443,12 +457,12 @@ td:last-child {
 
 .tombol-simpan {
     border: none;
-    background-color: #1555a0;
+    background-color: var(--warna-utama);
     color: white;
 }
 
 .tombol-simpan:hover {
-    background-color: #10427c;
+    background-color: var(--warna-utama-hover);
 }
 
 /* Tampilan layar kecil */

@@ -1,0 +1,120 @@
+/* =========================================================
+   TEMA GLOBAL BIRU-ABU — mengikuti desain referensi Dashboard
+   Diterapkan ke seluruh halaman aplikasi.
+   ========================================================= */
+:root{
+  --theme-bg:#f3f6fb;
+  --theme-sidebar:#b3c8df;
+  --theme-sidebar-border:#8fa9c5;
+  --theme-primary:#4d8fc5;
+  --theme-primary-dark:#316fa5;
+  --theme-active:#dcecff;
+  --theme-hover:#e8f1fb;
+  --theme-border:#cbd5e1;
+  --theme-border-soft:#e0e7f0;
+  --theme-text:#17212d;
+  --theme-muted:#64748b;
+  --theme-card:#ffffff;
+  --theme-table-head:#e7f0fa;
+}
+*{box-sizing:border-box}
+html,body{background:var(--theme-bg)!important;color:var(--theme-text)}
+body{font-family:Arial,sans-serif}
+.sidebar{
+  background:var(--theme-sidebar)!important;
+  border-color:var(--theme-sidebar-border)!important;
+  border-right:1px solid var(--theme-sidebar-border)!important;
+}
+.sidebar .logo,.logo{
+  border-color:var(--theme-sidebar-border)!important;
+}
+.sidebar .logo img,.logo img{
+  background:#eaf2fb;
+  border:2px solid rgba(255,255,255,.72);
+  object-fit:contain!important;
+}
+nav a{
+  color:#26384b!important;
+  border-radius:7px!important;
+}
+nav a:hover{background:var(--theme-hover)!important;color:#174d7c!important}
+nav a.aktif,nav a.active{
+  background:var(--theme-active)!important;
+  color:#245f91!important;
+}
+.konten,.kelola-konten,.kelola-laporan-konten,.statistik-konten{
+  background:var(--theme-bg)!important;
+}
+.navbar,.topbar,.header,.pencarian-global,.pencarian,.pencarian-laporan,.pencarian-statistik{
+  background:#f7f9fc!important;
+  border-color:var(--theme-border)!important;
+}
+input,select,textarea,.form-control,.form-select{
+  border-color:var(--theme-border)!important;
+  color:var(--theme-text)!important;
+}
+input:focus,select:focus,textarea:focus,.form-control:focus,.form-select:focus{
+  border-color:var(--theme-primary)!important;
+  box-shadow:0 0 0 .2rem rgba(77,143,197,.15)!important;
+}
+button,.btn,.tombol,.btn-primary,.tombol-utama{
+  border-color:var(--theme-primary)!important;
+}
+.btn-primary,.tombol-utama,.btn-primary:hover{
+  background:var(--theme-primary)!important;
+  color:#fff!important;
+}
+.btn-primary:hover,.tombol-utama:hover{background:var(--theme-primary-dark)!important}
+.kartu,.card,.ringkasan,.admin-card,.stat-card,.kartu-statistik,.panel,.modal-content,
+.tabel-container,.form-container,.detail-card,.login-container,.logout-card{
+  background:var(--theme-card)!important;
+  border-color:var(--theme-border-soft)!important;
+}
+.kartu,.card,.ringkasan,.stat-card,.kartu-statistik{
+  box-shadow:0 3px 12px rgba(45,75,105,.07)!important;
+}
+.kartu,.stat-card,.kartu-statistik{
+  border-top:4px solid var(--theme-primary)!important;
+}
+h1,h2,h3,h4,h5,.judul-halaman h1,.judul-kelola-laporan h1{
+  color:var(--theme-text)!important;
+}
+p,.text-muted,.judul-halaman p{color:var(--theme-muted)}
+table{
+  background:var(--theme-card)!important;
+  border-color:var(--theme-border)!important;
+}
+table th,thead th{
+  background:var(--theme-table-head)!important;
+  color:#425b75!important;
+  border-color:var(--theme-border)!important;
+}
+table td,table th{
+  border-color:var(--theme-border)!important;
+}
+tbody tr:nth-child(even){background:#f7f9fc!important}
+tbody tr:hover{background:#edf4fb!important}
+.pagination a,.pagination button,.page-link{
+  color:#356f9e!important;
+  border-color:var(--theme-border)!important;
+}
+.pagination .aktif,.page-item.active .page-link{
+  background:var(--theme-primary)!important;
+  border-color:var(--theme-primary)!important;
+  color:#fff!important;
+}
+.ikon-laporan,.ikon-statistik,.ikon,.badge-primary{
+  background:var(--theme-primary)!important;
+  color:#fff!important;
+}
+.menu-admin,.dropdown-menu{
+  background:#fff!important;
+  border-color:var(--theme-border)!important;
+  box-shadow:0 5px 18px rgba(35,60,85,.12)!important;
+}
+.login-container,.logout-card{border-top:4px solid var(--theme-primary)!important}
+.login-container h1,.logout-card h1{color:var(--theme-text)!important}
+.logout-icon{color:var(--theme-primary)!important}
+@media(max-width:768px){
+  .sidebar{background:var(--theme-sidebar)!important}
+}

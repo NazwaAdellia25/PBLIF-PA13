@@ -36,6 +36,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const status = document.getElementById('filterStatus');
   const empty = document.getElementById('pesanKosong');
 
+  // Sinkronkan pilihan filter dengan kategori yang dikelola admin.
+  if (cat) {
+    try {
+      const savedCategories = JSON.parse(localStorage.getItem('dataKategori')) || [];
+      savedCategories.forEach((item) => {
+        if (![...cat.options].some(option => option.value === item.nama)) {
+          const option = document.createElement('option');
+          option.value = item.nama;
+          option.textContent = item.nama;
+          cat.appendChild(option);
+        }
+      });
+    } catch (error) {
+      console.warn('Data kategori belum dapat dibaca.', error);
+    }
+  }
+
   // Filter dan pencarian laporan
   function filterRows() {
     let count = 0;
