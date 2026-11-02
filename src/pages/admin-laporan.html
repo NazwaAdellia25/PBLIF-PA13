@@ -10,71 +10,105 @@
     <link rel="stylesheet" href="../assets/css/theme-global.css" />
   </head>
   <body>
-    <!-- Sidebar Navigation -->
-    <aside class="sidebar">
-      <div class="logo">
-        <img src="../assets/img/logo.png" alt="Logo aplikasi" />
-        <p>
-          <strong>
-            APLIKASI TEMUAN BARANG<br />
-            HILANG DI LINGKUNGAN<br />
-            KAMPUS
-          </strong>
-        </p>
-      </div>
-      <nav>
-        <a href="dashboard.html" class="">
-          <i class="fa-solid fa-house"></i>
-          <span>Dashboard</span>
-        </a>
-        <a href="tambah-laporan.html" class="">
-          <i class="fa-solid fa-file-circle-plus"></i>
-          <span>Tambah laporan</span>
-        </a>
-        <a href="daftar-laporan.html" class="">
-          <i class="fa-solid fa-clipboard-list"></i>
-          <span>Daftar Laporan</span>
-        </a>
-        <a href="detail.html" class="">
-          <i class="fa-solid fa-clipboard-check"></i>
-          <span>Detail</span>
-        </a>
-        <a href="admin-laporan.html" class="aktif" aria-current="page">
-          <i class="fa-solid fa-border-all"></i>
-          <span>Admin/Laporan</span>
-        </a>
-        <a href="logout.html" class="">
-          <i class="fa-solid fa-right-from-bracket"></i>
-          <span>Logout</span>
-        </a>
-      </nav>
-    </aside>
+    <!-- Sidebar -->
+  <aside class="sidebar">
 
-    <!-- Main Content Area -->
-    <main class="konten">
-      <!-- Top Navbar Navigation -->
-      <header class="navbar">
-        <label class="pencarian">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input id="pencarianGlobal" type="search" placeholder="Cari barang atau laporan..." />
-        </label>
-        <div class="navbar-kanan">
-          <button type="button" class="tombol-notifikasi" id="tombolNotifikasi" title="Notifikasi">
-            <i class="fa-regular fa-bell"></i>
+    <div class="logo">
+      <img
+        src="../assets/img/logo.png"
+        alt="Logo aplikasi"
+      >
+
+      <p>
+        <strong>APLIKASI TEMUAN BARANG<br>
+        HILANG DI LINGKUNGAN<br>
+        KAMPUS</strong>
+      </p>
+    </div>
+
+    <nav>
+      <a href="dashboard.html">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="tambah-laporan.html">
+        <i class="fa-solid fa-file-circle-plus"></i>
+        <span>Tambah laporan</span>
+      </a>
+
+      <a href="daftar-laporan.html">
+        <i class="fa-solid fa-clipboard-list"></i>
+        <span>Daftar Laporan</span>
+      </a>
+
+      <a href="detail.html">
+        <i class="fa-solid fa-file-circle-check"></i>
+        <span>Detail</span>
+      </a>
+
+      <a href="admin-laporan.html" class="aktif" aria-current="page">
+        <i class="fa-solid fa-border-all"></i>
+        <span>Admin/Laporan</span>
+      </a>
+
+      <a href="login.html">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </a>
+    </nav>
+
+  </aside>
+
+  <!-- Konten utama -->
+  <main class="konten">
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+      <div class="pencarian">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+          type="search"
+          id="pencarian"
+          placeholder="Cari barang atau laporan..."
+        >
+      </div>
+
+      <div class="navbar-kanan">
+
+        <button
+          type="button"
+          class="tombol-notifikasi"
+          id="tombolNotifikasi"
+          title="Notifikasi"
+        >
+          <i class="fa-regular fa-bell"></i>
+        </button>
+
+        <div class="akun-admin">
+
+          <button
+            type="button"
+            class="tombol-admin"
+            id="tombolAdmin"
+          >
+            <i class="fa-solid fa-circle-user"></i>
+            <strong>Admin</strong>
+            <span>⌄</span>
           </button>
-          <div class="akun-admin">
-            <button type="button" class="tombol-admin" id="tombolAdmin">
-              <i class="fa-solid fa-circle-user"></i>
-              <strong>Admin</strong>
-              <span>⌄</span>
-            </button>
-            <div class="menu-admin" id="menuAdmin">
-              <a href="login.html">Login Admin</a>
-              <a href="logout.html">Logout</a>
-            </div>
+
+          <div class="menu-admin" id="menuAdmin">
+            <a href="login.html">Login Admin</a>
+            <a href="login.html">Logout</a>
           </div>
+
         </div>
-      </header>
+
+      </div>
+
+    </header>
 
       <!-- Page Header Title -->
       <section class="judul-halaman">
