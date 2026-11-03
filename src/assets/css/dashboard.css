@@ -20,6 +20,7 @@ body {
   height: 100vh;
   border: 1px solid #777;
   background-color: #b0c4de;
+  z-index: 2;
 }
 
 /* Logo aplikasi */
@@ -43,6 +44,7 @@ body {
 .logo p {
   font-size: 9px;
   line-height: 1.3;
+  margin: 0;
 }
 
 /* Menu sidebar */
@@ -70,7 +72,7 @@ nav a i {
 }
 
 nav a:hover {
-  background-color: #edf4ff;
+  background-color: #f2f2f2;
 }
 
 nav a.aktif {
@@ -82,7 +84,7 @@ nav a.aktif {
 /* Konten utama */
 .konten {
   margin-left: 214px;
-  padding: 31px 20px 30px;
+  padding: 15px 20px 30px;
 }
 
 /* Navbar */
@@ -99,11 +101,13 @@ nav a.aktif {
   display: flex;
   align-items: center;
   flex: 1;
+  min-width: 0;
   gap: 10px;
   height: 33px;
   padding: 0 12px;
-  border: 1px solid #cbdcf2;
+  border: 1px solid #777;
   border-radius: 7px;
+  background: #fff;
 }
 
 .pencarian i {

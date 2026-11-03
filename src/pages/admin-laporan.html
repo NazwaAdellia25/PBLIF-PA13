@@ -12,6 +12,19 @@
 
   <!-- SIDEBAR UTAMA -->
   <aside class="sidebar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin / Laporan</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../assets/css/pages.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../assets/css/theme-global.css" />
+  </head>
+  <body>
+    <!-- Sidebar -->
+  <aside class="sidebar">
+
     <div class="logo">
       <img
         src="../assets/img/logo.png"
@@ -49,6 +62,75 @@
         </button>
         <div class="akun-admin">
           <button type="button" class="tombol-admin" id="tombolAdmin">
+
+    <nav>
+      <a href="dashboard.html">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="tambah-laporan.html">
+        <i class="fa-solid fa-file-circle-plus"></i>
+        <span>Tambah laporan</span>
+      </a>
+
+      <a href="daftar-laporan.html">
+        <i class="fa-solid fa-clipboard-list"></i>
+        <span>Daftar Laporan</span>
+      </a>
+
+      <a href="detail.html">
+        <i class="fa-solid fa-file-circle-check"></i>
+        <span>Detail</span>
+      </a>
+
+      <a href="admin-laporan.html" class="aktif" aria-current="page">
+        <i class="fa-solid fa-border-all"></i>
+        <span>Admin/Laporan</span>
+      </a>
+
+      <a href="login.html">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </a>
+    </nav>
+
+  </aside>
+
+  <!-- Konten utama -->
+  <main class="konten">
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+      <div class="pencarian">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+          type="search"
+          id="pencarian"
+          placeholder="Cari barang atau laporan..."
+        >
+      </div>
+
+      <div class="navbar-kanan">
+
+        <button
+          type="button"
+          class="tombol-notifikasi"
+          id="tombolNotifikasi"
+          title="Notifikasi"
+        >
+          <i class="fa-regular fa-bell"></i>
+        </button>
+
+        <div class="akun-admin">
+
+          <button
+            type="button"
+            class="tombol-admin"
+            id="tombolAdmin"
+          >
             <i class="fa-solid fa-circle-user"></i>
             <strong>Admin</strong>
             <span>⌄</span>
@@ -56,9 +138,17 @@
           <div class="menu-admin" id="menuAdmin">
             <a href="login.html">Login Admin</a>
             <a href="logout.html">Logout</a>
+
+          <div class="menu-admin" id="menuAdmin">
+            <a href="login.html">Login Admin</a>
+            <a href="login.html">Logout</a>
           </div>
+
         </div>
       </div>
+
+      </div>
+
     </header>
 
     <!-- JUDUL HALAMAN -->

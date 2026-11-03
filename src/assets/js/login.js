@@ -56,7 +56,7 @@ loginForm.addEventListener("submit", function (event) {
 
 
     message.textContent =
-    "Form berhasil diperiksa.";
+    "Berhasil Login";
 
 window.location.href = "dashboard.html";
 });

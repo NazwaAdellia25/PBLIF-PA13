@@ -82,7 +82,7 @@ nav a.aktif {
 /* Konten utama */
 .konten {
   margin-left: 214px;
-  padding: 31px 20px 30px;
+  padding: 2px 20px 30px;
 }
 
 /* Navbar */
@@ -99,11 +99,13 @@ nav a.aktif {
   display: flex;
   align-items: center;
   flex: 1;
+  min-width: 0;
   gap: 10px;
   height: 33px;
   padding: 0 12px;
-  border: 1px solid #cbdcf2;
+  border: 1px solid #777;
   border-radius: 7px;
+  background: #fff;
 }
 
 .pencarian i {

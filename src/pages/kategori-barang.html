@@ -19,6 +19,31 @@
         src="../assets/img/logo.png"
         alt="Logo aplikasi"
       >
+    <!-- Main Content Area -->
+    <main class="konten">
+      <!-- Navbar Search & Admin Settings -->
+      <header class="navbar">
+        <div class="pencarian">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="cariKategori" placeholder="Cari kategori barang..." />
+        </div>
+        <div class="navbar-kanan">
+          <button type="button" class="tombol-notifikasi" id="tombolNotifikasi" title="Notifikasi">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+          <div class="akun-admin">
+            <button type="button" class="tombol-admin" id="tombolAdmin">
+              <i class="fa-solid fa-circle-user"></i>
+              <strong>Admin</strong>
+              <span>⌄</span>
+            </button>
+            <div class="menu-admin" id="menuAdmin">
+              <a href="login.html">Login Admin</a>
+              <a href="login.html">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
 
       <p>
         <strong>APLIKASI TEMUAN BARANG<br>
