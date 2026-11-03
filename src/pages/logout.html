@@ -1,98 +1,33 @@
 <!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Konfirmasi Logout</title>
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="../assets/css/pages.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-    <link rel="stylesheet" href="../assets/css/theme-global.css" />
-  </head>
-  <body>
-    <!-- Sidebar Navigation -->
-    <aside class="sidebar">
-      <div class="logo">
-        <img src="../assets/img/logo.png" alt="Logo aplikasi" />
-        <p>
-          <strong>
-            APLIKASI TEMUAN BARANG<br />
-            HILANG DI LINGKUNGAN<br />
-            KAMPUS
-          </strong>
-        </p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konfirmasi Logout</title>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/theme-global.css">
+</head>
+<body>
+
+  <!-- LAYER HALAMAN LOGOUT -->
+  <main class="logout-page">
+    
+    <!-- KARTU KONFIRMASI -->
+    <section class="logout-card">
+      <i class="fa-solid fa-arrow-right-from-bracket logout-icon"></i>
+      <h1>Konfirmasi Logout</h1>
+      <p>Apakah anda yakin ingin keluar aplikasi?</p>
+      
+      <!-- TOMBOL AKSI -->
+      <div class="logout-actions">
+        <button type="button" class="btn" id="batalLogout">Batal</button>
+        <button type="button" class="btn" id="konfirmasiLogout">Logout</button>
       </div>
-      <!-- Menu navigasi -->
-      <nav>
-        <a href="dashboard.html" class="">
-          <i class="fa-solid fa-house"></i>
-          <span>Dashboard</span>
-        </a>
-        <a href="tambah-laporan.html" class="">
-          <i class="fa-solid fa-file-circle-plus"></i>
-          <span>Tambah laporan</span>
-        </a>
-        <a href="daftar-laporan.html">
-          <i class="fa-solid fa-clipboard-list"></i>
-          <span>Daftar Laporan</span>
-        </a>
-        <a href="detail.html" class="">
-          <i class="fa-solid fa-clipboard-check"></i>
-          <span>Detail</span>
-        </a>
-        <a href="admin-laporan.html" class="">
-          <i class="fa-solid fa-border-all"></i>
-          <span>Admin/Laporan</span>
-        </a>
-        <a href="logout.html" class="aktif">
-          <i class="fa-solid fa-right-from-bracket"></i>
-          <span>Logout</span>
-        </a>
-      </nav>
-    </aside>
+    </section>
 
-    <!-- Konten utama -->
-    <main class="konten">
-      <!-- Navbar Search & Admin Menu -->
-      <header class="navbar">
-        <label class="pencarian">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input id="pencarianGlobal" type="search" placeholder="Cari barang atau laporan..." />
-        </label>
-        <div class="navbar-kanan">
-          <button type="button" class="tombol-notifikasi" id="tombolNotifikasi" title="Notifikasi">
-            <i class="fa-regular fa-bell"></i>
-          </button>
-          <div class="akun-admin">
-            <button type="button" class="tombol-admin" id="tombolAdmin">
-              <i class="fa-solid fa-circle-user"></i>
-              <strong>Admin</strong>
-              <span>⌄</span>
-            </button>
-            <div class="menu-admin" id="menuAdmin">
-              <a href="login.html">Login Admin</a>
-              <a href="#">Logout</a>
-            </div>
-          </div>
-        </div>
-      </header>
-    <!-- LAYER HALAMAN LOGOUT -->
-    <main class="logout-page">
-      <!-- KARTU KONFIRMASI -->
-      <section class="logout-card">
-        <i class="fa-solid fa-arrow-right-from-bracket logout-icon"></i>
-        <h1>Konfirmasi Logout</h1>
-        <p>Apakah anda yakin ingin keluar aplikasi?</p>
+  </main>
 
-        <!-- TOMBOL AKSI -->
-        <div class="logout-actions">
-          <button type="button" class="btn" id="batalLogout">Batal</button>
-          <button type="button" class="btn" id="konfirmasiLogout">Logout</button>
-        </div>
-      </section>
-    </main>
-
-    <!-- Page Specific Script -->
-    <script src="../assets/js/pages.js"></script>
-  </body>
+  <script src="../assets/js/pages.js"></script>
+</body>
 </html>
