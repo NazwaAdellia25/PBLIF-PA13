@@ -1,6 +1,4 @@
-/* ==========================================================================
-   1. VARIABLES & BASE STYLES
-   ========================================================================== */
+/* 1. VARIABLES & BASE STYLES */
 :root {
   --st-blue: #2874e8;
   --st-dark: #17365e;
@@ -14,9 +12,7 @@
 }
 
 
-/* ==========================================================================
-   2. NAVBAR INTEGRATION COMPONENTS
-   ========================================================================== */
+/* 2. NAVBAR INTEGRATION COMPONENTS */
 .pencarian-statistik {
   height: 33px;
   border-color: #777;
@@ -28,9 +24,7 @@
 }
 
 
-/* ==========================================================================
-   3. PAGE HEADER (JUDUL HALAMAN)
-   ========================================================================== */
+/* 3. PAGE HEADER (JUDUL HALAMAN) */
 .judul-statistik {
   display: flex;
   align-items: center;
@@ -63,9 +57,7 @@
 }
 
 
-/* ==========================================================================
-   4. STATS SUMMARY SECTION (KARTU INDIKATOR)
-   ========================================================================== */
+/* 4. STATS SUMMARY SECTION (KARTU INDIKATOR) */
 .kartu-statistik {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -167,9 +159,7 @@
 }
 
 
-/* ==========================================================================
-   5. FILTER PANEL
-   ========================================================================== */
+/* 5. FILTER PANEL */
 .filter-statistik {
   display: grid;
   grid-template-columns: 1.15fr 1.1fr 175px;
@@ -243,9 +233,7 @@
 }
 
 
-/* ==========================================================================
-   6. CHARTS LAYOUT & PANELS
-   ========================================================================== */
+/* 6. CHARTS LAYOUT & PANELS */
 .stat-grid {
   display: grid;
   grid-template-columns: 1.25fr .92fr;
@@ -307,9 +295,7 @@
 }
 
 
-/* ==========================================================================
-   7. SPECIFIC CHARTS STYLING
-   ========================================================================== */
+/* 7. SPECIFIC CHARTS STYLING */
 /* A. Bar Chart Layout (Grafik Batang) */
 .bar-chart {
   height: 240px;
@@ -433,9 +419,7 @@
 }
 
 
-/* ==========================================================================
-   8. LIST DATA (BARANG PALING SERING HILANG/TEMU)
-   ========================================================================== */
+/* 8. LIST DATA (BARANG PALING SERING HILANG/TEMU) */
 .barang-sering {
   display: grid;
 }
@@ -472,9 +456,7 @@
 }
 
 
-/* ==========================================================================
-   9. RESPONSIVE MEDIA QUERIES
-   ========================================================================== */
+/*  9. RESPONSIVE MEDIA QUERIES */
 /* Tablet Breakpoint */
 @media (max-width: 1100px) {
   .kartu-statistik {
