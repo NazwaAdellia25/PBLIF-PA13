@@ -28,14 +28,12 @@ Barang yang hilang di kampus (dompet, kunci, kartu mahasiswa, charger, dan lainn
 
 ```
 .
-├── docs/                 # dokumentasi, desain, laporan
 ├── src/
 │   ├── assets/
 │   │   ├── css/          # tampilan
 │   │   ├── js/           # logika sisi klien
 │   │   └── img/          # gambar
 │   ├── pages/            # halaman aplikasi
-│   └── components/       # bagian tampilan yang dipakai ulang
 ├── README.md
 └── CODING_STANDARDS.md
 ```
