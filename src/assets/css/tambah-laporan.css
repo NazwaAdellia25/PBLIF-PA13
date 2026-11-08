@@ -82,7 +82,7 @@ nav a.aktif {
 /* Konten utama */
 .konten {
   margin-left: 214px;
-  padding: 2px 20px 30px;
+  padding: 15px 20px 30px;
 }
 
 /* Navbar */
@@ -102,7 +102,7 @@ nav a.aktif {
   min-width: 0;
   gap: 10px;
   height: 33px;
-  padding: 0 12px;
+  padding: 12px;
   border: 1px solid #777;
   border-radius: 7px;
   background: #fff;
