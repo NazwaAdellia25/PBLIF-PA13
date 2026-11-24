@@ -7,19 +7,6 @@ const tombolNotifikasi = document.getElementById("tombolNotifikasi");
 // MENGAMBIL DATA KATEGORI
 const pilihKategori = document.getElementById("kategori");
 
-const dataKategori = JSON.parse(
-    localStorage.getItem("dataKategori")
-) || [];
-
-dataKategori.forEach(function(item) {
-    const option = document.createElement("option");
-
-    option.value = item.nama;
-    option.textContent = item.nama;
-
-    pilihKategori.appendChild(option);
-});
-
 // Membuka dan menutup menu Admin
 tombolAdmin.addEventListener("click", function (event) {
   event.stopPropagation();
@@ -38,82 +25,55 @@ tombolNotifikasi.addEventListener("click", function () {
   alert("Belum ada notifikasi baru.");
 });
 
-// Mengirim laporan
+
+// Mengirim laporan ke PHP
 formLaporan.addEventListener("submit", function (event) {
   // Mencegah halaman dimuat ulang
   event.preventDefault();
 
-// Mengambil data formulir
-const tipe = document.querySelector(
-    'input[name="tipe"]:checked'
-  );
+  // Mengambil data formulir
+  const formData = new FormData(formLaporan);
 
-const namaBarang = document.querySelector(
-    'input[name="namaBarang"]'
-  ).value;
-
-const kategori = document.querySelector(
-    'select[name="kategori"]'
-  ).value;
-
-const tanggal = document.querySelector(
-    'input[name="tanggal"]'
-  ).value;
-
-const lokasi = document.querySelector(
-    'input[name="lokasi"]'
-  ).value;
-
-const ciriBarang = document.querySelector(
-    'textarea[name="ciriBarang"]'
-  ).value;
-
-const namaPelapor = document.querySelector(
-    'input[name="namaPelapor"]'
-  ).value;
-
-const nim = document.querySelector(
-    'input[name="nim"]'
-  ).value;
-
-const kontak = document.querySelector(
-    'input[name="kontak"]'
-  ).value;
-
-
-// Mengambil laporan yang sudah tersimpan
-let daftarLaporan = JSON.parse(
-    localStorage.getItem("daftarLaporan")
-  ) || [];
-
-// Membuat data laporan baru
-const laporanBaru = {
-    id: Date.now(),
-    tipe: tipe.value,
-    namaBarang: namaBarang,
-    kategori: kategori,
-    tanggal: tanggal,
-    lokasi: lokasi,
-    ciriBarang: ciriBarang,
-    namaPelapor: namaPelapor,
-    nim: nim,
-    kontak: kontak,
-    status: "Aktif"
+  // Mengubah data formulir menjadi objek
+  const laporanBaru = {
+    tipe: formData.get("tipe"),
+    namaBarang: formData.get("namaBarang"),
+    kategori: formData.get("kategori"),
+    tanggal: formData.get("tanggal"),
+    lokasi: formData.get("lokasi"),
+    ciriBarang: formData.get("ciriBarang"),
+    namaPelapor: formData.get("namaPelapor"),
+    nim: formData.get("nim"),
+    kontak: formData.get("kontak")
   };
 
-  // Menambahkan laporan baru ke daftar
-  daftarLaporan.push(laporanBaru);
+  // Mengirim data ke PHP
+  fetch("../../backend/laporan/tambah.php", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(laporanBaru)
+  })
 
-// Menyimpan daftar laporan ke browser
-  localStorage.setItem(
-    "daftarLaporan",
-    JSON.stringify(daftarLaporan)
-  );
+  // Membaca hasil dari PHP
+  .then(function (response) {
+    return response.json();
+  })
 
-// Menampilkan pesan berhasil
-  alert("Laporan berhasil dikirim!");
+  // Menampilkan hasil
+  .then(function (hasil) {
+    alert(hasil.pesan);
 
-// Mengosongkan formulir setelah dikirim
-  formLaporan.reset();
+    // Mengosongkan formulir jika berhasil
+    if (hasil.status === "success") {
+      formLaporan.reset();
+    }
+  })
 
+  // Menangani kesalahan
+  .catch(function (error) {
+    console.error("Terjadi kesalahan:", error);
+    alert("Gagal mengirim laporan. Periksa koneksi server.");
+  });
 });
