@@ -1,0 +1,587 @@
+/* ==========================================================================
+   1. VARIABLES & BASE STYLES
+   ========================================================================== */
+:root {
+  --kb-blue: #1760d5;
+  --kb-blue-dark: #124baf;
+  --kb-border: #d8e5f3;
+  --kb-text: #17365d;
+  --kb-muted: #647b99;
+}
+
+.kelola-konten {
+  padding-top: 18px;
+  background: #f7faff;
+  min-height: 100vh;
+}
+
+
+/* ==========================================================================
+   2. NAVBAR INTEGRATION COMPONENTS
+   ========================================================================== */
+/* Search elements shared with header */
+.pencarian-global {
+  height: 48px;
+  border-color: var(--kb-border);
+  border-radius: 12px;
+}
+
+.pencarian-global i, 
+.cari-barang i {
+  color: #637d9f;
+  font-size: 18px;
+}
+
+.pencarian-global input, 
+.cari-barang input {
+  font-size: 14px;
+  color: var(--kb-text);
+}
+
+/* User & Utility Controls */
+.tombol-notifikasi {
+  color: var(--kb-text);
+  position: relative;
+}
+
+.tombol-notifikasi::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  top: 1px;
+  right: 1px;
+}
+
+.tombol-admin {
+  color: var(--kb-text);
+  font-size: 14px;
+  gap: 9px;
+}
+
+.tombol-admin i {
+  font-size: 34px;
+}
+
+
+/* ==========================================================================
+   3. PAGE HEADER (JUDUL HALAMAN)
+   ========================================================================== */
+.judul-kelola {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 26px 0 28px;
+}
+
+.ikon-judul {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  border-radius: 12px;
+  background: var(--kb-blue);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 31px;
+}
+
+.judul-kelola h1 {
+  font-size: 30px;
+  color: #17365d;
+  margin: 0 0 7px;
+}
+
+.judul-kelola p {
+  margin: 0;
+  color: var(--kb-muted);
+  font-size: 14px;
+}
+
+
+/* ==========================================================================
+   4. STATS SECTION (KARTU STATISTIK)
+   ========================================================================== */
+.statistik-barang {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+/* Base Card Style */
+.stat-card {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 18px;
+  border: 1px solid var(--kb-border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--kb-text);
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.stat-card p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--kb-muted);
+  white-space: nowrap;
+}
+
+/* Card Theme Variations */
+.stat-total {
+  background: #eef6ff;
+  border-color: #d4e8fc;
+}
+.stat-total .stat-icon {
+  background: #d7e9ff;
+  color: #1760d5;
+}
+
+.stat-ditemukan {
+  background: #effcf5;
+  border-color: #ccefdc;
+}
+.stat-ditemukan .stat-icon {
+  background: #13a66a;
+  color: #fff;
+}
+
+.stat-hilang {
+  background: #fff6eb;
+  border-color: #ffe3c4;
+}
+.stat-hilang .stat-icon {
+  background: #f28a0b;
+  color: #fff;
+}
+
+.stat-kembali {
+  background: #f7f2ff;
+  border-color: #e8dcff;
+}
+.stat-kembali .stat-icon {
+  background: #a855e8;
+  color: #fff;
+}
+
+
+/* ==========================================================================
+   5. CONTROLS & TOOLBAR (FILTER & TOMBOL TAMBAH)
+   ========================================================================== */
+.toolbar-bar {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.7fr) minmax(135px, .8fr) minmax(135px, .8fr) auto;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.cari-barang, 
+.toolbar-bar select {
+  min-width: 0;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 14px;
+  border: 1px solid var(--kb-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--kb-text);
+}
+
+.cari-barang input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.toolbar-bar select {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-tambah {
+  min-height: 46px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--kb-blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-tambah:hover, 
+.btn-simpan:hover {
+  background: var(--kb-blue-dark);
+}
+
+
+/* ==========================================================================
+   6. DATA TABLE (TABEL DATA BARANG)
+   ========================================================================== */
+.tabel-barang-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--kb-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tabel-barang {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.tabel-barang thead {
+  background: #eef5ff;
+}
+
+.tabel-barang th {
+  padding: 16px 12px;
+  color: #18365c;
+  font-size: 12px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--kb-border);
+  white-space: nowrap;
+}
+
+.tabel-barang td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5edf6;
+  color: #344e70;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.tabel-barang tbody tr:hover {
+  background: #f8fbff;
+}
+
+.tabel-barang tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Table Configurations */
+.tabel-barang th:first-child, 
+.tabel-barang td:first-child {
+  text-align: center;
+  width: 48px;
+}
+
+.foto-barang {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dce7f3;
+  border-radius: 12px;
+  background: #f3f8ff;
+  font-size: 30px;
+}
+
+/* Badges / Chips */
+.kategori-chip, 
+.status-chip {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.kategori-chip {
+  background: #e6f1ff;
+  color: #2865ad;
+}
+
+.status-chip.ditemukan {
+  background: #d9f8e4;
+  color: #16814c;
+}
+
+.status-chip.hilang {
+  background: #fff0c9;
+  color: #a76b00;
+}
+
+.status-chip.dikembalikan {
+  background: #dcecff;
+  color: #2865ad;
+}
+
+/* Action Buttons */
+.aksi-barang {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.aksi-barang button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-lihat, 
+.btn-edit {
+  background: #1760d5;
+}
+
+.btn-hapus {
+  background: #ef3947;
+}
+
+.aksi-barang button:hover {
+  filter: brightness(.92);
+}
+
+/* Empty State */
+.pesan-kosong {
+  display: none;
+  margin: 0;
+  padding: 25px;
+  text-align: center;
+  color: var(--kb-muted);
+}
+
+
+/* ==========================================================================
+   7. TABLE FOOTER & PAGINATION
+   ========================================================================== */
+.footer-tabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-top: 1px solid #e5edf6;
+  color: var(--kb-muted);
+  font-size: 12px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pagination button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid #dce7f3;
+  border-radius: 8px;
+  background: #fff;
+  color: #425b7b;
+  cursor: pointer;
+}
+
+.pagination button.terpilih {
+  border-color: var(--kb-blue);
+  background: var(--kb-blue);
+  color: #fff;
+}
+
+
+/* ==========================================================================
+   8. MODAL / POPUP DIALOG
+   ========================================================================== */
+.modal-barang {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(17, 38, 67, .45);
+}
+
+.modal-barang[hidden] {
+  display: none;
+}
+
+.modal-barang-konten {
+  width: min(500px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 24px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 50px #16365b30;
+}
+
+.modal-barang-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-barang-header h2 {
+  margin: 0;
+  color: var(--kb-text);
+  font-size: 21px;
+}
+
+.modal-barang-header button {
+  border: 0;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  color: #64748b;
+}
+
+/* Modal Form Elements */
+#formBarang label {
+  display: block;
+  margin-bottom: 14px;
+  color: #314968;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#formBarang input, 
+#formBarang select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 11px 12px;
+  border: 1px solid #d5e0ed;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: normal;
+}
+
+.modal-aksi {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-batal, 
+.btn-simpan {
+  padding: 11px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-batal {
+  border: 1px solid #d4deea;
+  background: #fff;
+  color: #344e70;
+}
+
+.btn-simpan {
+  border: 0;
+  background: var(--kb-blue);
+  color: #fff;
+}
+
+
+/* ==========================================================================
+   9. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+/* Tablet Breakpoint */
+@media (max-width: 1050px) {
+  .statistik-barang {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .toolbar-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cari-barang {
+    grid-column: span 2;
+  }
+}
+
+/* Mobile Breakpoint */
+@media (max-width: 600px) {
+  .judul-kelola {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .judul-kelola h1 {
+    font-size: 23px;
+  }
+  .judul-kelola p {
+    font-size: 12px;
+  }
+  .ikon-judul {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+    font-size: 24px;
+  }
+  .statistik-barang {
+    gap: 8px;
+  }
+  .stat-card {
+padding: 12px 9px;
+gap: 8px;
+min-height: 86px;
+}
+.stat-icon {
+width: 38px;
+height: 38px;
+flex-basis: 38px;
+font-size: 18px;
+}
+.stat-card strong {
+font-size: 20px;
+}
+.stat-card p {
+font-size: 10px;
+white-space: normal;
+}
+.toolbar-bar {
+grid-template-columns: 1fr;
+}
+.cari-barang {
+grid-column: auto;
+}
+.btn-tambah {
+width: 100%;
+}
+.footer-tabel {
+align-items: flex-start;
+flex-direction: column;
+}
+}

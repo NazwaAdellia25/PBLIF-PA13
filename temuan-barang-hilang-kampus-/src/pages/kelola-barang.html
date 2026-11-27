@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Barang</title>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <link rel="stylesheet" href="../assets/css/kelola-barang.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/theme-global.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">
+      <img
+        src="../assets/img/logo.png"
+        alt="Logo aplikasi"
+      >
+
+      <p>
+        <strong>APLIKASI TEMUAN BARANG<br>
+        HILANG DI LINGKUNGAN<br>
+        KAMPUS</strong>
+      </p>
+    </div>
+    <nav>
+      <a href="dashboard.html" class=""><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+      <a href="tambah-laporan.html" class=""><i class="fa-solid fa-file-circle-plus"></i><span>Tambah laporan</span></a>
+      <a href="daftar-laporan.html" class=""><i class="fa-solid fa-clipboard-list"></i><span>Daftar Laporan</span></a>
+      <a href="detail.html" class=""><i class="fa-solid fa-clipboard-check"></i><span>Detail</span></a>
+      <a href="admin-laporan.html" class="aktif" ><i class="fa-solid fa-border-all"></i><span>Admin/Laporan</span></a>
+<a href="logout.html" class=""><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+
+  <main class="konten kelola-konten">
+    <header class="navbar">
+      <label class="pencarian pencarian-global">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="pencarianGlobal" type="search" placeholder="Cari barang, kategori, atau kode...">
+      </label>
+      <div class="navbar-kanan">
+        <button type="button" class="tombol-notifikasi" id="tombolNotifikasi" title="Notifikasi"><i class="fa-regular fa-bell"></i></button>
+        <div class="akun-admin">
+          <button type="button" class="tombol-admin" id="tombolAdmin"><i class="fa-solid fa-circle-user"></i><strong>Admin</strong><span>⌄</span></button>
+          <div class="menu-admin" id="menuAdmin"><a href="login.html">Login Admin</a><a href="logout.html">Logout</a></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="judul-halaman judul-kelola">
+      <div class="ikon-judul"><i class="fa-solid fa-cube"></i></div>
+      <div><h1>Kelola Barang</h1><p>Kelola data barang temuan dan barang hilang di lingkungan kampus.</p></div>
+    </section>
+
+    <section class="statistik-barang" aria-label="Ringkasan barang">
+      <article class="stat-card stat-total"><span class="stat-icon"><i class="fa-solid fa-cube"></i></span><div><strong id="totalBarang">0</strong><p>Total Barang</p></div></article>
+      <article class="stat-card stat-ditemukan"><span class="stat-icon"><i class="fa-solid fa-check"></i></span><div><strong id="jumlahDitemukan">0</strong><p>Barang Ditemukan</p></div></article>
+      <article class="stat-card stat-hilang"><span class="stat-icon"><i class="fa-solid fa-exclamation"></i></span><div><strong id="jumlahHilang">0</strong><p>Barang Hilang</p></div></article>
+      <article class="stat-card stat-kembali"><span class="stat-icon"><i class="fa-solid fa-rotate-left"></i></span><div><strong id="jumlahKembali">0</strong><p>Sudah Dikembalikan</p></div></article>
+    </section>
+
+    <section class="toolbar-bar">
+      <label class="cari-barang"><i class="fa-solid fa-magnifying-glass"></i><input id="cariBarang" type="search" placeholder="Cari nama barang, kategori, atau kode..."></label>
+      <select id="filterKategori" aria-label="Filter kategori"><option value="">Semua Kategori</option></select>
+      <select id="filterStatus" aria-label="Filter status">
+        <option value="">Semua Status</option><option value="Ditemukan">Ditemukan</option><option value="Hilang">Hilang</option><option value="Dikembalikan">Dikembalikan</option>
+      </select>
+      <button type="button" class="btn-tambah" id="tambahBarang"><i class="fa-solid fa-plus"></i> Tambah Barang</button>
+    </section>
+
+    <section class="tabel-barang-wrap">
+      <table class="tabel-barang">
+        <thead><tr><th>No</th><th>Foto</th><th>Nama Barang</th><th>Kategori</th><th>Lokasi Temuan</th><th>Tanggal Temuan</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="daftarBarang"></tbody>
+      </table>
+      <p id="pesanKosong" class="pesan-kosong">Barang tidak ditemukan.</p>
+      <footer class="footer-tabel"><span id="infoJumlah">Menampilkan 0 barang</span><div class="pagination" id="pagination"></div></footer>
+    </section>
+  </main>
+
+  <div class="modal-barang" id="modalBarang" hidden>
+    <div class="modal-barang-konten" role="dialog" aria-modal="true" aria-labelledby="judulModal">
+      <div class="modal-barang-header"><h2 id="judulModal">Tambah Barang</h2><button type="button" id="tutupModal" aria-label="Tutup">&times;</button></div>
+      <form id="formBarang">
+        <label>Nama Barang<input id="namaBarang" required maxlength="100" placeholder="Contoh: Dompet cokelat"></label>
+        <label>Kategori<input id="kategoriBarang" required maxlength="50" placeholder="Contoh: Dompet"></label>
+        <label>Lokasi Temuan<input id="lokasiBarang" required maxlength="100" placeholder="Contoh: Gedung A, Lantai 2"></label>
+        <label>Tanggal dan waktu temuan<input id="tanggalBarang" type="datetime-local" required></label>
+        <label>Status<select id="statusBarang" required><option>Ditemukan</option><option>Hilang</option><option>Dikembalikan</option></select></label>
+        <label>Emoji/foto sederhana (opsional)<input id="fotoBarang" maxlength="8" placeholder="📦"></label>
+        <div class="modal-aksi"><button type="button" class="btn-batal" id="batalModal">Batal</button><button type="submit" class="btn-simpan">Simpan Barang</button></div>
+      </form>
+    </div>
+  </div>
+  <script src="../assets/js/kelola-barang.js"></script>
+</body>
+</html>
