@@ -176,6 +176,9 @@ if (!$queryLaporan) {
             <span>Kategori Barang</span>
         </a>
 
+        <a href="kelola-barang.php"><i class="fa-solid fa-cube"></i><span>Kelola Barang</span></a>
+        <a href="data-pengguna.php"><i class="fa-solid fa-users"></i><span>Data Pengguna</span></a>
+        <a href="laporan-statistik.php"><i class="fa-solid fa-chart-simple"></i><span>Laporan Statistik</span></a>
         <a href="../auth/logout.php">
             <i class="fa-solid fa-right-from-bracket"></i>
             <span>Logout</span>
