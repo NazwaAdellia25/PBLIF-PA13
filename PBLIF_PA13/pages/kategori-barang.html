@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategori Barang</title>
+
+    <link rel="stylesheet" href="../assets/css/kategori-barang.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/theme-global.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+      <img
+        src="../assets/img/logo.png"
+        alt="Logo aplikasi"
+      >
+
+      <p>
+        <strong>APLIKASI TEMUAN BARANG<br>
+        HILANG DI LINGKUNGAN<br>
+        KAMPUS</strong>
+      </p>
+    </div>
+
+        <nav>
+      <a href="dashboard.html" class=""><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+      <a href="tambah-laporan.html" class=""><i class="fa-solid fa-file-circle-plus"></i><span>Tambah laporan</span></a>
+      <a href="daftar-laporan.html" class=""><i class="fa-solid fa-clipboard-list"></i><span>Daftar Laporan</span></a>
+      <a href="detail.html" class=""><i class="fa-solid fa-clipboard-check"></i><span>Detail</span></a>
+      <a href="admin-laporan.html" class=""><i class="fa-solid fa-border-all"></i><span>Admin/Laporan</span></a>
+<a href="logout.html" class=""><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+    </nav>
+
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="konten">
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+
+            <div class="pencarian">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search"
+                       id="cariKategori"
+                       placeholder="Cari kategori barang...">
+            </div>
+
+            <div class="navbar-kanan">
+
+        <button
+          type="button"
+          class="tombol-notifikasi"
+          id="tombolNotifikasi"
+          title="Notifikasi"
+        >
+          <i class="fa-regular fa-bell"></i>
+        </button>
+
+        <div class="akun-admin">
+
+          <button
+            type="button"
+            class="tombol-admin"
+            id="tombolAdmin"
+          >
+            <i class="fa-solid fa-circle-user"></i>
+            <strong>Admin</strong>
+            <span>⌄</span>
+          </button>
+
+          <div class="menu-admin" id="menuAdmin">
+            <a href="login.html">Login Admin</a>
+            <a href="login.html">Logout</a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+        <!-- JUDUL -->
+        <section class="judul-halaman">
+            <h1>Kategori Barang</h1>
+            <p>Admin / Laporan &gt; Kategori Barang</p>
+        </section>
+
+        <!-- DAFTAR KATEGORI -->
+        <section class="kontainer-kategori">
+
+            <div class="bagian-atas">
+
+                <div>
+                    <h2>Daftar Kategori Barang</h2>
+                    <p>
+                        Kelola kategori barang untuk laporan kehilangan
+                        dan penemuan barang.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="tombol-tambah"
+                        id="tombolTambah">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Tambah Kategori
+
+                </button>
+
+            </div>
+
+            <!-- TABEL -->
+            <div class="tabel-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Kategori</th>
+                            <th>Keterangan</th>
+                            <th>Jumlah Barang</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="daftarKategori"></tbody>
+                </table>
+
+            </div>
+
+            <p id="pesanKosong" hidden>
+                Belum ada kategori barang.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL TAMBAH DAN EDIT -->
+    <div class="modal" id="modalKategori" hidden>
+
+        <div class="modal-konten">
+
+            <div class="modal-header">
+                <h2 id="judulModal">Tambah Kategori</h2>
+
+                <button type="button"
+                        id="tutupModal"
+                        class="tombol-tutup">
+                    &times;
+                </button>
+            </div>
+
+            <form id="formKategori">
+
+                <div class="form-group">
+                    <label for="namaKategori">Nama Kategori</label>
+
+                    <input type="text"
+                           id="namaKategori"
+                           placeholder="Masukkan nama kategori"
+                           maxlength="60"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="keteranganKategori">Keterangan</label>
+
+                    <textarea id="keteranganKategori"
+                              placeholder="Masukkan keterangan kategori"
+                              maxlength="200"
+                              rows="3"
+                              required></textarea>
+                </div>
+
+                <div class="aksi-form">
+
+                    <button type="button"
+                            id="batalModal"
+                            class="tombol-batal">
+                        Batal
+                    </button>
+
+                    <button type="submit"
+                            class="tombol-simpan">
+                        Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+<script src="../assets/js/kategori-barang.js" defer></script>
+</body>
+</html>
