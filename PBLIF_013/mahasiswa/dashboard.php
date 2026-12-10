@@ -117,25 +117,6 @@ $queryTerbaru = mysqli_query($conn, "
                     id="pencarian"
                     placeholder="Cari barang atau laporan...">
             </div>
-
-            <div class="navbar-kanan">
-                <button type="button" class="tombol-notifikasi" id="tombolNotifikasi" title="Notifikasi">
-                    <i class="fa-regular fa-bell"></i>
-                </button>
-
-                <div class="akun-admin">
-                    <button type="button" class="tombol-admin" id="tombolAdmin">
-                        <i class="fa-solid fa-circle-user"></i>
-                        <strong>Mahasiswa</strong>
-                        <span>⌄</span>
-                    </button>
-
-                    <div class="menu-admin" id="menuAdmin">
-                    <a href="../logout.php">Logout</a>
-                 </div>
-                </div>
-
-            </div>
         </header>
 
         <!-- Judul Dashboard -->
