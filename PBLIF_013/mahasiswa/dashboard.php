@@ -231,20 +231,6 @@ $queryTerbaru = mysqli_query($conn, "
         </section>
 
     </main>
-  <script>
-    const tombolAdmin = document.getElementById("tombolAdmin");
-    const menuAdmin = document.getElementById("menuAdmin");
-
-    tombolAdmin.addEventListener("click", function (e) {
-      e.stopPropagation();
-      menuAdmin.style.display =
-        menuAdmin.style.display === "block" ? "none" : "block";
-    });
-
-    document.addEventListener("click", function () {
-      menuAdmin.style.display = "none";
-    });
-  </script>
 
 </body>
 </html>
