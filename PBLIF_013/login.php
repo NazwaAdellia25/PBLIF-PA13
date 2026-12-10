@@ -108,7 +108,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </button>
 
             <p class="text-center mt-3">
-                <a href="#" class="link-primary">Lupa Password?</a>
+                <a href="lupa-password.php" class="link-primary">Lupa Password?</a>
             </p>
 
             <p class="message" aria-live="polite">
