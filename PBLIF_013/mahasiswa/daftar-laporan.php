@@ -1,14 +1,12 @@
+
 <?php
+session_start();
 require_once "../koneksi.php";
 
-// Mengambil nilai pencarian dan filter dari URL
-$cari = trim($_GET['cari'] ?? '');
-$jenis = $_GET['jenis'] ?? '';
+// Mengambil kategori dari URL
 $kategori = $_GET['kategori'] ?? '';
-$lokasi = trim($_GET['lokasi'] ?? '');
-$status = $_GET['status'] ?? '';
 
-// Menyiapkan query pencarian
+// Menyiapkan query laporan
 $sql = "
     SELECT
         laporan_barang.*,
@@ -27,39 +25,11 @@ $sql = "
 $types = "";
 $params = [];
 
-// Pencarian nama barang
-if ($cari !== '') {
-    $sql .= " AND laporan_barang.nama_barang LIKE ?";
-    $types .= "s";
-    $params[] = "%$cari%";
-}
-
-// Filter jenis barang
-if (in_array($jenis, ["Hilang", "Ditemukan"])) {
-    $sql .= " AND laporan_barang.tipe = ?";
-    $types .= "s";
-    $params[] = $jenis;
-}
-
-// Filter kategori
+// Filter berdasarkan kategori
 if ($kategori !== '') {
     $sql .= " AND kategori_barang.nama_kategori = ?";
     $types .= "s";
     $params[] = $kategori;
-}
-
-// Filter lokasi
-if ($lokasi !== '') {
-    $sql .= " AND laporan_barang.lokasi LIKE ?";
-    $types .= "s";
-    $params[] = "%$lokasi%";
-}
-
-// Filter status
-if (in_array($status, ["Aktif", "Cocok/Ditemukan", "Dikembalikan", "Ditutup"])) {
-    $sql .= " AND laporan_barang.status = ?";
-    $types .= "s";
-    $params[] = $status;
 }
 
 $sql .= " ORDER BY laporan_barang.id_laporan DESC";
@@ -74,7 +44,6 @@ if (!empty($params)) {
 mysqli_stmt_execute($stmt);
 $queryLaporan = mysqli_stmt_get_result($stmt);
 ?>
-
 
 <!DOCTYPE html>
 <html lang="id">
@@ -129,31 +98,6 @@ $queryLaporan = mysqli_stmt_get_result($stmt);
 
     <!-- Konten utama -->
     <main class="konten">
-        <!-- Navbar -->
-        <header class="navbar">
-      <div class="pencarian">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="search" id="pencarian" placeholder="Cari barang atau laporan...">
-      </div>
-
-      <div class="navbar-kanan">
-        <button type="button" class="tombol-notifikasi" id="tombolNotifikasi" title="Notifikasi">
-          <i class="fa-regular fa-bell"></i>
-        </button>
-
-        <div class="akun-admin">
-          <button type="button" class="tombol-admin" id="tombolAdmin">
-            <i class="fa-solid fa-circle-user"></i>
-            <strong>Mahasiswa</strong>
-            <span>⌄</span>
-          </button>
-
-          <div class="menu-admin" id="menuAdmin">
-            <a href="../logout.php">Logout</a>
-          </div>
-        </div>
-      </div>
-    </header>
 
         <!-- Judul halaman -->
         <section class="judul-halaman">
@@ -163,30 +107,10 @@ $queryLaporan = mysqli_stmt_get_result($stmt);
             </p>
         </section>
 
-        <!-- Filter laporan -->
-        
+
+<!-- Filter laporan berdasarkan kategori -->
 <form method="GET" action="" class="filter-bar">
 
-    <!-- Pencarian nama barang -->
-    <input
-        type="search"
-        name="cari"
-        placeholder="Cari nama barang..."
-        value="<?= htmlspecialchars($cari) ?>"
-    >
-
-    <!-- Filter jenis -->
-    <select name="jenis">
-        <option value="">Semua jenis</option>
-        <option value="Hilang" <?= $jenis == "Hilang" ? "selected" : "" ?>>
-            Hilang
-        </option>
-        <option value="Ditemukan" <?= $jenis == "Ditemukan" ? "selected" : "" ?>>
-            Ditemukan
-        </option>
-    </select>
-
-    <!-- Filter kategori -->
     <select name="kategori">
         <option value="">Semua kategori</option>
 
@@ -205,37 +129,6 @@ $queryLaporan = mysqli_stmt_get_result($stmt);
                 <?= htmlspecialchars($kategoriData['nama_kategori']) ?>
             </option>
         <?php endwhile; ?>
-    </select>
-
-    <!-- Filter lokasi -->
-    <input
-        type="text"
-        name="lokasi"
-        placeholder="Cari lokasi..."
-        value="<?= htmlspecialchars($lokasi) ?>"
-    >
-
-    <!-- Filter status -->
-    <select name="status">
-        <option value="">Semua status</option>
-
-        <?php
-        $daftarStatus = [
-            "Aktif",
-            "Cocok/Ditemukan",
-            "Dikembalikan",
-            "Ditutup"
-        ];
-
-        foreach ($daftarStatus as $pilihanStatus):
-        ?>
-            <option
-                value="<?= htmlspecialchars($pilihanStatus) ?>"
-                <?= $status == $pilihanStatus ? "selected" : "" ?>
-            >
-                <?= htmlspecialchars($pilihanStatus) ?>
-            </option>
-        <?php endforeach; ?>
     </select>
 
     <button type="submit" class="btn">
@@ -319,6 +212,5 @@ $queryLaporan = mysqli_stmt_get_result($stmt);
             </table>
         </div>
     </main>
-    <script src="../js/daftar-laporan.js"></script>
 </body>
 </html>

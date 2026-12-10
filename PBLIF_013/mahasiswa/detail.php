@@ -100,32 +100,6 @@ if (!$laporan) {
     <!-- Bagian utama -->
     <main class="konten">
 
-        <!-- Navbar -->
-        <header class="navbar">
-      <div class="pencarian">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="search" id="pencarian" placeholder="Cari barang atau laporan...">
-      </div>
-
-      <div class="navbar-kanan">
-      <button type="button" class="tombol-notifikasi" id="tombolNotifikasi" title="Notifikasi">
-          <i class="fa-regular fa-bell"></i>
-        </button>
-
-        <div class="akun-admin">
-          <button type="button" class="tombol-admin" id="tombolAdmin">
-            <i class="fa-solid fa-circle-user"></i>
-            <strong>Mahasiswa</strong>
-            <span>⌄</span>
-          </button>
-
-          <div class="menu-admin" id="menuAdmin">
-            <a href="../logout.php">Logout</a>
-          </div>
-        </div>
-      </div>
-    </header>
-
         <!-- Judul halaman -->
         <h1>Detail</h1>
 
@@ -143,7 +117,13 @@ if (!$laporan) {
                     <span>Informasi Lengkap</span>
 
                     <span class="jenis-barang" id="tipebarang">
-                        Barang <?= htmlspecialchars($laporan['tipe']) ?>
+                        <?php
+                            if ($laporan['tipe'] === 'Hilang') {
+                                echo 'Barang Hilang';
+                        }   elseif ($laporan['tipe'] === 'Ditemukan') {
+                                echo 'Barang Temuan';
+                        }
+                        ?>
                     </span>
                 </div>
 
@@ -215,10 +195,7 @@ if (!$laporan) {
                         href="https://wa.me/<?= preg_replace('/[^0-9]/', '', $laporan['kontak']) ?>"
                         id="tombolHubungi"
                         target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Hubungi Pelapor
-                    </a>
+                        rel="noopener noreferrer">Hubungi Pelapor</a>
 
                     <a href="daftar-laporan.php" class="tombol-kembali">
                         Kembali
@@ -236,12 +213,8 @@ if (!$laporan) {
                 <div class="status-sekarang">
                     <?= htmlspecialchars($laporan['status']) ?>
                 </div>
-
             </section>
-
         </div>
-
     </main>
-
 </body>
 </html>

@@ -85,103 +85,6 @@ nav a.aktif {
   padding: 15px 20px 30px;
 }
 
-/* Navbar */
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 14px;
-}
-
-/* Kolom pencarian */
-.pencarian {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  min-width: 0;
-  gap: 10px;
-  height: 33px;
-  padding: 0 12px;
-  border: 1px solid #777;
-  border-radius: 7px;
-  background: #fff;
-}
-
-.pencarian i {
-  font-size: 14px;
-}
-
-.pencarian input {
-  width: 100%;
-  border: none;
-  outline: none;
-  font-size: 12px;
-}
-
-/* Bagian kanan navbar */
-.navbar-kanan {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.tombol-notifikasi {
-  border: none;
-  background: transparent;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-.akun-admin {
-  position: relative;
-}
-
-.tombol-admin {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px;
-  border: none;
-  background: transparent;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.tombol-admin i {
-  font-size: 22px;
-}
-
-/* Dropdown Admin */
-.menu-admin {
-  display: none;
-  position: absolute;
-  top: 100%;
-  right: 0;
-  width: 140px;
-  margin-top: 5px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  background-color: white;
-  box-shadow: 0 2px 5px #ddd;
-  z-index: 10;
-}
-
-.menu-admin.aktif {
-  display: block;
-}
-
-.menu-admin a {
-  display: block;
-  padding: 10px;
-  color: #111;
-  text-decoration: none;
-}
-
-.menu-admin a:hover {
-  background-color: #f2f2f2;
-}
-
 /* Judul dan breadcrumb */
 h1 {
   margin: 0;
@@ -208,24 +111,31 @@ h1 {
   min-height: 500px;
   padding: 10px 12px 15px;
   border: 1px solid #777;
+  border-radius: 12px;
   flex-shrink: 0;
 }
 
 /* Kotak status laporan */
 .status-laporan {
+  font-size: 15px;
+  color: #000000;
   width: 220px;
-  min-height: 180px;
+  min-height: 45px;
   padding: 12px 10px;
   border: 1px solid #777;
+  border-radius: 12px;
   flex-shrink: 0;
 }
 
 /* Judul informasi */
 .judul-informasi {
+  font-family: 'Segoe UI',sans-serif;
+  font-size: 21px;
+  font-weight: 700;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 8px;
+  gap: 5px;
   margin-bottom: 10px;
 }
 
@@ -275,22 +185,38 @@ button {
 }
 
 #tombolHubungi {
-  width: 170px;
-  padding: 5px;
-  border: 1px solid #555;
-  border-radius: 4px;
-  background-color: green;
-  color: white;
-  font-size: 11px;
+  align-items: center;
+  justify-content: center;
+  display: inline-flex;
+  padding: 10px 18px;
+  background-color: #25d366;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+
+#tombolHubungi:hover {
+  opacity: 0.9;
+  background-color: #1da851;
 }
 
 .tombol-kembali {
-  padding: 4px 15px;
-  border: 1px solid yellowgreen;
-  border-radius: 4px;
-  background-color: g;
-  color: #111;
-  font-size: 11px;
+  align-items: center;
+  justify-content: center;
+  display: inline-flex;
+  padding: 9px 18px;
+  text-decoration: none;
+  background-color: #DBE586;
+  border-radius: 8px;
+  color: #000000;
+  font-weight: 500;
+}
+
+.tombol-kembali:hover {
+  opacity: 0.9;
+  background-color: #fff680;
 }
 
 /* Kotak status */

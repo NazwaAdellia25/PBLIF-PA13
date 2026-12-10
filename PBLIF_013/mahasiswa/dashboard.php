@@ -2,6 +2,8 @@
 <?php
 require_once "../koneksi.php";
 
+$cari = trim($_GET['cari'] ?? '');
+
 // Menghitung barang hilang
 $queryHilang = mysqli_query($conn, "
     SELECT COUNT(*) AS total
@@ -10,11 +12,11 @@ $queryHilang = mysqli_query($conn, "
 ");
 $totalHilang = mysqli_fetch_assoc($queryHilang)['total'];
 
-// Menghitung barang ditemukan
+// Menghitung barang yang sudah ditemukan
 $queryDitemukan = mysqli_query($conn, "
     SELECT COUNT(*) AS total
     FROM laporan_barang
-    WHERE tipe = 'Ditemukan'
+    WHERE status = 'Cocok/Ditemukan'
 ");
 $totalDitemukan = mysqli_fetch_assoc($queryDitemukan)['total'];
 
@@ -110,13 +112,15 @@ $queryTerbaru = mysqli_query($conn, "
 
         <!-- Navbar -->
         <header class="navbar">
-            <div class="pencarian">
+            <form action="daftar-laporan.php" method="GET" class="pencarian">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input
                     type="search"
+                    name="cari"
                     id="pencarian"
-                    placeholder="Cari barang atau laporan...">
-            </div>
+                    placeholder="Cari barang atau laporan..."
+                    value="<?= htmlspecialchars($cari) ?>">
+            </form>
         </header>
 
         <!-- Judul Dashboard -->
@@ -222,15 +226,10 @@ $queryTerbaru = mysqli_query($conn, "
                             </tr>
 
                         <?php endif; ?>
-
                     </tbody>
                 </table>
-
             </div>
-
         </section>
-
     </main>
-
 </body>
 </html>

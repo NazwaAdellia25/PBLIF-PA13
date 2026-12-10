@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once "../koneksi.php";
 
 $pesan = "";
@@ -177,36 +178,6 @@ $queryKategori = mysqli_query(
   <!-- Konten utama -->
   <main class="konten">
 
-    <!-- Navbar -->
-    <header class="navbar">
-            <div class="pencarian">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input
-                    type="search"
-                    id="pencarian"
-                    placeholder="Cari barang atau laporan...">
-            </div>
-
-            <div class="navbar-kanan">
-                <button type="button" class="tombol-notifikasi" id="tombolNotifikasi" title="Notifikasi">
-                    <i class="fa-regular fa-bell"></i>
-                </button>
-
-                <div class="akun-admin">
-                    <button type="button" class="tombol-admin" id="tombolAdmin">
-                        <i class="fa-solid fa-circle-user"></i>
-                        <strong>Mahasiswa</strong>
-                        <span>⌄</span>
-                    </button>
-
-                    <div class="menu-admin" id="menuAdmin">
-                    <a href="../logout.php">Logout</a>
-                 </div>
-                </div>
-
-            </div>
-        </header>
-
     <!-- Judul halaman -->
     <div class="judul-halaman">
       <h1>Tambah Laporan</h1>
@@ -248,16 +219,16 @@ $queryKategori = mysqli_query(
 
           <div>
             <select name="kategori" id="kategori" required>
-            <option value="" selected disabled>
+              <option value="" selected disabled>
                  Pilih Kategori Barang
-            </option>
+              </option>
 
-        <?php while ($kategori = mysqli_fetch_assoc($queryKategori)): ?>
-        <option value="<?= $kategori['id_kategori'] ?>">
-            <?= htmlspecialchars($kategori['nama_kategori']) ?>
-        </option>
-    <?php endwhile; ?>
-</select>
+              <?php while ($kategori = mysqli_fetch_assoc($queryKategori)): ?>
+             <option value="<?= $kategori['id_kategori'] ?>">
+                <?= htmlspecialchars($kategori['nama_kategori']) ?>
+              </option>
+              <?php endwhile; ?>
+            </select>
           </div>
 
           <div>
@@ -311,6 +282,5 @@ $queryKategori = mysqli_query(
     </div>
   </main>
  <script src="../js/tambah-laporan.js"></script>
-
 </body>
 </html>
