@@ -92,14 +92,12 @@ $queryLaporan = mysqli_query($conn, "
      
 <nav>
     <a class="aktif" href="dashboard.php"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
-    <a href="daftar-laporan.php"><i class="fa-solid fa-clipboard-list"></i><span>Daftar Laporan</span></a>
-    <a href="kelola-laporan.php"><i class="fa-solid fa-file-pen"></i><span>Kelola Laporan</span></a>
-    <a href="kategori-barang.php"><i class="fa-solid fa-tags"></i><span>Kategori Barang</span></a>
-    <a href="laporan_statistik.php"><i class="fa-solid fa-file-pen"></i><span>Laporan Statistik</span></a>
-    <a href="data_pengguna.php"><i class="fa-solid fa-users"></i><span>Data Pengguna</span></a>
-    <a href="kelola_barang.php"><i class="fa-solid fa-cube"></i><span>Kelola Barang</span></a>
-    <a href="../logout.php"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
-    </a>
+            <a href="daftar-laporan.php"><i class="fa-solid fa-clipboard-list"></i><span>Daftar Laporan</span></a>
+            <a href="kelola-laporan.php"><i class="fa-solid fa-file-pen"></i><span>Kelola Laporan</span></a>
+            <a href="kategori-barang.php"><i class="fa-solid fa-tags"></i><span>Kategori Barang</span></a>
+            <a href="laporan_statistik.php"><i class="fa-solid fa-chart-simple"></i><span>Laporan Statistik</span></a>
+            <a href="data_pengguna.php"><i class="fa-solid fa-users"></i><span>Data Pengguna</span></a>
+            <a href="../logout.php"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
 </nav>
   </aside>
 

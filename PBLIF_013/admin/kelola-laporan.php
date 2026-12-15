@@ -1,28 +1,26 @@
- <?php
+<?php
 session_start();
 
-// Mencegah browser menampilkan halaman dari cache setelah logout
+// Mencegah halaman tersimpan di cache setelah logout
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 header("Cache-Control: post-check=0, pre-check=0", false);
 header("Pragma: no-cache");
 
 require_once "../koneksi.php";
 
+// Memeriksa hak akses admin
 if (!isset($_SESSION["id_user"]) || ($_SESSION["role"] ?? "") !== "admin") {
     header("Location: ../login.php");
     exit;
 }
 
-
 // Mengambil filter dari URL
-$cari = trim($_GET["cari"] ?? "");
 $kategoriFilter = $_GET["kategori"] ?? "";
-$lokasiFilter = trim($_GET["lokasi"] ?? "");
 $tipeFilter = $_GET["tipe"] ?? "";
 $statusFilter = $_GET["status"] ?? "";
 $tanggalFilter = $_GET["tanggal"] ?? "";
 
-// Query dasar laporan
+// Query laporan
 $sql = "
     SELECT
         laporan_barang.*,
@@ -41,35 +39,11 @@ $sql = "
 $types = "";
 $params = [];
 
-// Pencarian nama barang, lokasi, dan pelapor
-if ($cari !== "") {
-    $sql .= "
-        AND (
-            laporan_barang.nama_barang LIKE ?
-            OR laporan_barang.lokasi LIKE ?
-            OR pelapor.nama LIKE ?
-        )
-    ";
-
-    $keyword = "%" . $cari . "%";
-    $types .= "sss";
-    $params[] = $keyword;
-    $params[] = $keyword;
-    $params[] = $keyword;
-}
-
 // Filter kategori
 if ($kategoriFilter !== "" && ctype_digit((string)$kategoriFilter)) {
     $sql .= " AND laporan_barang.id_kategori = ?";
     $types .= "i";
     $params[] = (int)$kategoriFilter;
-}
-
-// Filter lokasi
-if ($lokasiFilter !== "") {
-    $sql .= " AND laporan_barang.lokasi LIKE ?";
-    $types .= "s";
-    $params[] = "%" . $lokasiFilter . "%";
 }
 
 // Filter tipe
@@ -123,6 +97,8 @@ if (!empty($params)) {
         [$stmt, "bind_param"],
         $bindParams
     );
+
+    unset($value);
 }
 
 mysqli_stmt_execute($stmt);
@@ -131,27 +107,37 @@ $queryLaporan = mysqli_stmt_get_result($stmt);
 if (!$queryLaporan) {
     die("Gagal mengambil data laporan.");
 }
+
+// Fungsi keamanan output
+function e($value) {
+    return htmlspecialchars((string)$value, ENT_QUOTES, "UTF-8");
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Laporan</title>
+
+    <title>Kelola Laporan - Admin</title>
 
     <link rel="stylesheet" href="../css/pages.css">
     <link rel="stylesheet" href="../css/kelola-laporan.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="../css/theme-global.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 
 <body>
 
-<!-- SIDEBAR ADMIN -->
+<!-- SIDEBAR -->
 <aside class="sidebar">
+
     <div class="logo">
         <img src="../img/logo.png" alt="Logo aplikasi">
+
         <p>
             <strong>
                 APLIKASI TEMUAN BARANG<br>
@@ -162,6 +148,7 @@ if (!$queryLaporan) {
     </div>
 
     <nav>
+
         <a href="dashboard.php">
             <i class="fa-solid fa-house"></i>
             <span>Dashboard</span>
@@ -172,160 +159,198 @@ if (!$queryLaporan) {
             <span>Daftar Laporan</span>
         </a>
 
-        <a href="kelola-laporan.php" class="aktif">
-            <i class="fa-solid fa-border-all"></i>
+        <a class="aktif" href="kelola-laporan.php">
+            <i class="fa-solid fa-file-pen"></i>
             <span>Kelola Laporan</span>
         </a>
- 
+
         <a href="kategori-barang.php">
             <i class="fa-solid fa-tags"></i>
             <span>Kategori Barang</span>
         </a>
 
-        <a href="kelola_barang.php"><i class="fa-solid fa-cube"></i><span>Kelola Barang</span></a>
-        <a href="data_pengguna.php"><i class="fa-solid fa-users"></i><span>Data Pengguna</span></a>
-        <a href="laporan_statistik.php"><i class="fa-solid fa-chart-simple"></i><span>Laporan Statistik</span></a>
+        <a href="laporan_statistik.php">
+            <i class="fa-solid fa-chart-simple"></i>
+            <span>Laporan Statistik</span>
+        </a>
+
+        <a href="data_pengguna.php">
+            <i class="fa-solid fa-users"></i>
+            <span>Data Pengguna</span>
+        </a>
+
         <a href="../logout.php">
             <i class="fa-solid fa-right-from-bracket"></i>
             <span>Logout</span>
         </a>
+
     </nav>
+
 </aside>
 
 <!-- KONTEN UTAMA -->
 <main class="konten kelola-laporan-konten">
 
-    <header class="navbar">
-        <label class="pencarian pencarian-laporan">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input
-                id="pencarianGlobal"
-                type="search"
-                placeholder="Cari laporan, barang, atau pengguna...">
-        </label>
+    <!-- HEADER -->
+    <header class="navbar admin-header">
+
+        <section class="judul-halaman judul-kelola-laporan">
+
+            <div>
+                <h1>Kelola Laporan</h1>
+
+                <p>
+                    Kelola laporan barang hilang dan ditemukan di lingkungan kampus.
+                </p>
+            </div>
+
+        </section>
 
         <div class="navbar-kanan">
+
             <button
                 type="button"
                 class="tombol-notifikasi"
                 id="tombolNotifikasi"
                 title="Notifikasi">
+
                 <i class="fa-regular fa-bell"></i>
+
             </button>
 
             <div class="akun-admin">
-                <button type="button" class="tombol-admin" id="tombolAdmin">
+
+                <button
+                    type="button"
+                    class="tombol-admin"
+                    id="tombolAdmin">
+
                     <i class="fa-solid fa-circle-user"></i>
                     <strong>Admin</strong>
                     <span>⌄</span>
+
                 </button>
 
                 <div class="menu-admin" id="menuAdmin">
                     <a href="../logout.php">Logout</a>
                 </div>
+
             </div>
+
         </div>
+
     </header>
-
-    <!-- JUDUL HALAMAN -->
-    <section class="judul-halaman judul-kelola-laporan">
-        <div class="ikon-laporan">
-            <i class="fa-regular fa-file-lines"></i>
-        </div>
-
-        <div>
-            <h1>Kelola Laporan</h1>
-            <p>Kelola laporan barang hilang dan ditemukan di lingkungan kampus.</p>
-        </div>
-    </section>
 
     <!-- PANEL LAPORAN -->
     <section class="panel-laporan">
 
+        <!-- TOMBOL TAMBAH -->
         <div class="laporan-toolbar-atas">
+
             <span></span>
 
             <button
                 type="button"
                 id="tambahLaporan"
                 class="btn-tambah-laporan">
+
                 <i class="fa-solid fa-plus"></i>
                 Tambah Laporan
+
             </button>
+
         </div>
 
-        <!-- FILTER -->
-        <div class="filter-laporan">
+        <!-- FILTER LAPORAN -->
+        <form method="GET" action="kelola-laporan.php" class="filter-laporan">
 
-            <label class="cari-laporan">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input
-                    id="cariLaporan"
-                    type="search"
-                    placeholder="Cari nama barang, lokasi, atau pelapor..."
-                    value="<?= htmlspecialchars($cari) ?>">
-            </label>
+            <select name="tipe" aria-label="Filter tipe">
 
-            <select id="filterTipe" aria-label="Filter tipe">
                 <option value="">Semua Tipe</option>
-                <option value="Hilang" <?= $tipeFilter === "Hilang" ? "selected" : "" ?>>
+
+                <option value="Hilang"
+                    <?= $tipeFilter === "Hilang" ? "selected" : "" ?>>
                     Hilang
                 </option>
-                <option value="Ditemukan" <?= $tipeFilter === "Ditemukan" ? "selected" : "" ?>>
+
+                <option value="Ditemukan"
+                    <?= $tipeFilter === "Ditemukan" ? "selected" : "" ?>>
                     Ditemukan
                 </option>
+
             </select>
 
-            <select id="filterKategori" aria-label="Filter kategori">
+            <select name="kategori" aria-label="Filter kategori">
+
                 <option value="">Semua Kategori</option>
 
                 <?php
                 $daftarKategori = mysqli_query(
                     $conn,
-                    "SELECT * FROM kategori_barang ORDER BY nama_kategori ASC"
+                    "SELECT id_kategori, nama_kategori
+                     FROM kategori_barang
+                     ORDER BY nama_kategori ASC"
                 );
 
                 while ($k = mysqli_fetch_assoc($daftarKategori)):
                 ?>
+
                     <option
-                        value="<?= $k['id_kategori'] ?>"
+                        value="<?= e($k['id_kategori']) ?>"
                         <?= (string)$kategoriFilter === (string)$k['id_kategori'] ? "selected" : "" ?>>
-                        <?= htmlspecialchars($k['nama_kategori']) ?>
+
+                        <?= e($k['nama_kategori']) ?>
+
                     </option>
+
                 <?php endwhile; ?>
+
             </select>
 
-            <input
-                type="search"
-                id="filterLokasi"
-                placeholder="Filter lokasi"
-                value="<?= htmlspecialchars($lokasiFilter) ?>">
+            <select name="status" aria-label="Filter status">
 
-            <select id="filterStatus" aria-label="Filter status">
                 <option value="">Semua Status</option>
 
                 <?php foreach ($statusValid as $s): ?>
+
                     <option
-                        value="<?= htmlspecialchars($s) ?>"
+                        value="<?= e($s) ?>"
                         <?= $statusFilter === $s ? "selected" : "" ?>>
-                        <?= htmlspecialchars($s) ?>
+
+                        <?= e($s) ?>
+
                     </option>
+
                 <?php endforeach; ?>
+
             </select>
 
             <label class="tanggal-filter">
+
                 <i class="fa-regular fa-calendar-days"></i>
+
                 <input
-                    id="filterTanggal"
                     type="date"
-                    value="<?= htmlspecialchars($tanggalFilter) ?>"
+                    name="tanggal"
+                    value="<?= e($tanggalFilter) ?>"
                     aria-label="Pilih tanggal">
+
             </label>
 
-        </div>
+            <button type="submit" class="btn-filter-cari">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Cari
+            </button>
+
+            <a href="kelola-laporan.php" class="btn-filter-reset">
+                Reset
+            </a>
+
+        </form>
 
         <!-- TABEL LAPORAN -->
         <div class="tabel-laporan-wrap">
+
             <table class="tabel-kelola-laporan">
 
                 <thead>
@@ -345,88 +370,86 @@ if (!$queryLaporan) {
                 <tbody id="daftarKelolaLaporan">
 
                     <?php if (mysqli_num_rows($queryLaporan) > 0): ?>
+
                         <?php $no = 1; ?>
 
                         <?php while ($laporan = mysqli_fetch_assoc($queryLaporan)): ?>
 
                             <tr>
+
                                 <td><?= $no++ ?></td>
 
                                 <td>
                                     <?= date("d/m/Y", strtotime($laporan['tanggal'])) ?>
                                 </td>
 
-                                <td>
-                                    <?= htmlspecialchars($laporan['tipe']) ?>
-                                </td>
+                                <td><?= e($laporan['tipe']) ?></td>
+
+                                <td><?= e($laporan['nama_barang']) ?></td>
+
+                                <td><?= e($laporan['nama_kategori']) ?></td>
+
+                                <td><?= e($laporan['lokasi']) ?></td>
+
+                                <td><?= e($laporan['nama_pelapor']) ?></td>
 
                                 <td>
-                                    <?= htmlspecialchars($laporan['nama_barang']) ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($laporan['nama_kategori']) ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($laporan['lokasi']) ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($laporan['nama_pelapor']) ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($laporan['status']) ?>
+                                    <span class="status">
+                                        <?= e($laporan['status']) ?>
+                                    </span>
                                 </td>
 
                                 <td class="aksi-tabel-laporan">
 
-                                    <!-- EDIT -->
                                     <button
                                         type="button"
                                         class="btn-edit-laporan"
                                         title="Edit laporan"
-                                        aria-label="Edit laporan"
-                                        data-id="<?= $laporan['id_laporan'] ?>"
-                                        data-nama="<?= htmlspecialchars($laporan['nama_barang'], ENT_QUOTES) ?>"
-                                        data-tipe="<?= htmlspecialchars($laporan['tipe'], ENT_QUOTES) ?>"
-                                        data-kategori="<?= $laporan['id_kategori'] ?>"
-                                        data-lokasi="<?= htmlspecialchars($laporan['lokasi'], ENT_QUOTES) ?>"
-                                        data-pelapor="<?= htmlspecialchars($laporan['nama_pelapor'], ENT_QUOTES) ?>"
-                                        data-nim="<?= htmlspecialchars($laporan['nim'], ENT_QUOTES) ?>"
-                                        data-kontak="<?= htmlspecialchars($laporan['kontak'], ENT_QUOTES) ?>"
-                                        data-tanggal="<?= htmlspecialchars($laporan['tanggal'], ENT_QUOTES) ?>"
-                                        data-ciri="<?= htmlspecialchars($laporan['ciri'], ENT_QUOTES) ?>"
-                                        data-status="<?= htmlspecialchars($laporan['status'], ENT_QUOTES) ?>">
+
+                                        data-id="<?= e($laporan['id_laporan']) ?>"
+                                        data-nama="<?= e($laporan['nama_barang']) ?>"
+                                        data-tipe="<?= e($laporan['tipe']) ?>"
+                                        data-kategori="<?= e($laporan['id_kategori']) ?>"
+                                        data-lokasi="<?= e($laporan['lokasi']) ?>"
+                                        data-pelapor="<?= e($laporan['nama_pelapor']) ?>"
+                                        data-nim="<?= e($laporan['nim']) ?>"
+                                        data-kontak="<?= e($laporan['kontak']) ?>"
+                                        data-tanggal="<?= e($laporan['tanggal']) ?>"
+                                        data-ciri="<?= e($laporan['ciri']) ?>"
+                                        data-status="<?= e($laporan['status']) ?>">
 
                                         <i class="fa-solid fa-pen-to-square"></i>
+
                                     </button>
 
-                                    <!-- HAPUS -->
                                     <form
                                         method="POST"
                                         action="proses-laporan.php"
                                         onsubmit="return confirm('Yakin ingin menghapus laporan ini?');">
 
-                                        <input type="hidden" name="aksi" value="hapus">
+                                        <input
+                                            type="hidden"
+                                            name="aksi"
+                                            value="hapus">
 
                                         <input
                                             type="hidden"
                                             name="id_laporan"
-                                            value="<?= $laporan['id_laporan'] ?>">
+                                            value="<?= e($laporan['id_laporan']) ?>">
 
                                         <button
                                             type="submit"
                                             class="btn-hapus-laporan"
-                                            title="Hapus laporan"
-                                            aria-label="Hapus laporan">
+                                            title="Hapus laporan">
 
                                             <i class="fa-solid fa-trash"></i>
+
                                         </button>
+
                                     </form>
 
                                 </td>
+
                             </tr>
 
                         <?php endwhile; ?>
@@ -444,20 +467,28 @@ if (!$queryLaporan) {
                 </tbody>
 
             </table>
+
         </div>
 
+        <!-- FOOTER -->
         <footer class="footer-laporan">
-            <span id="infoLaporan">
+
+            <span>
                 Menampilkan <?= mysqli_num_rows($queryLaporan) ?> laporan
             </span>
 
-            <div class="pagination-laporan" id="paginationLaporan"></div>
+            <div
+                class="pagination-laporan"
+                id="paginationLaporan">
+            </div>
+
         </footer>
 
     </section>
+
 </main>
 
-<!-- MODAL TAMBAH DAN EDIT LAPORAN -->
+<!-- MODAL TAMBAH DAN EDIT -->
 <div class="modal-laporan" id="modalLaporan" hidden>
 
     <div
@@ -467,14 +498,20 @@ if (!$queryLaporan) {
         aria-labelledby="judulModalLaporan">
 
         <header>
-            <h2 id="judulModalLaporan">Tambah Laporan</h2>
+
+            <h2 id="judulModalLaporan">
+                Tambah Laporan
+            </h2>
 
             <button
                 type="button"
                 id="tutupModalLaporan"
                 aria-label="Tutup">
+
                 &times;
+
             </button>
+
         </header>
 
         <form
@@ -482,20 +519,31 @@ if (!$queryLaporan) {
             method="POST"
             action="proses-laporan.php">
 
-            <input type="hidden" name="aksi" id="aksiLaporan" value="tambah">
-            <input type="hidden" name="id_laporan" id="idLaporan">
+            <input
+                type="hidden"
+                name="aksi"
+                id="aksiLaporan"
+                value="tambah">
 
-            <label>Nama Barang
+            <input
+                type="hidden"
+                name="id_laporan"
+                id="idLaporan">
+
+            <label>
+                Nama Barang
+
                 <input
                     type="text"
                     name="nama_barang"
                     id="namaLaporan"
                     required
-                    maxlength="100"
                     placeholder="Contoh: iPhone 13">
             </label>
 
-            <label>Tipe Laporan
+            <label>
+                Tipe Laporan
+
                 <select name="tipe" id="tipeLaporan" required>
                     <option value="">Pilih Tipe</option>
                     <option value="Hilang">Hilang</option>
@@ -503,36 +551,46 @@ if (!$queryLaporan) {
                 </select>
             </label>
 
-            <label>Kategori
+            <label>
+                Kategori
+
                 <select name="id_kategori" id="kategoriLaporan" required>
                     <option value="">Pilih Kategori</option>
 
                     <?php
-                    $kategori = mysqli_query(
+                    $kategoriModal = mysqli_query(
                         $conn,
-                        "SELECT * FROM kategori_barang ORDER BY nama_kategori ASC"
+                        "SELECT id_kategori, nama_kategori
+                         FROM kategori_barang
+                         ORDER BY nama_kategori ASC"
                     );
 
-                    while ($k = mysqli_fetch_assoc($kategori)):
+                    while ($k = mysqli_fetch_assoc($kategoriModal)):
                     ?>
-                        <option value="<?= $k['id_kategori'] ?>">
-                            <?= htmlspecialchars($k['nama_kategori']) ?>
+
+                        <option value="<?= e($k['id_kategori']) ?>">
+                            <?= e($k['nama_kategori']) ?>
                         </option>
+
                     <?php endwhile; ?>
 
                 </select>
             </label>
 
-            <label>Lokasi
+            <label>
+                Lokasi
+
                 <input
                     type="text"
                     name="lokasi"
                     id="lokasiLaporan"
                     required
-                    placeholder="Contoh: Gedung A, Lantai 2">
+                    placeholder="Masukkan lokasi">
             </label>
 
-            <label>Nama Pelapor
+            <label>
+                Nama Pelapor
+
                 <input
                     type="text"
                     name="nama_pelapor"
@@ -541,7 +599,9 @@ if (!$queryLaporan) {
                     placeholder="Nama pelapor">
             </label>
 
-            <label>NIM
+            <label>
+                NIM
+
                 <input
                     type="text"
                     name="nim"
@@ -550,7 +610,9 @@ if (!$queryLaporan) {
                     placeholder="NIM pelapor">
             </label>
 
-            <label>Kontak
+            <label>
+                Kontak
+
                 <input
                     type="text"
                     name="kontak"
@@ -559,7 +621,9 @@ if (!$queryLaporan) {
                     placeholder="Kontak pelapor">
             </label>
 
-            <label>Tanggal
+            <label>
+                Tanggal
+
                 <input
                     type="date"
                     name="tanggal"
@@ -567,7 +631,9 @@ if (!$queryLaporan) {
                     required>
             </label>
 
-            <label>Ciri-ciri Barang
+            <label>
+                Ciri-ciri Barang
+
                 <textarea
                     name="ciri"
                     id="ciriLaporan"
@@ -575,7 +641,9 @@ if (!$queryLaporan) {
                     placeholder="Jelaskan ciri-ciri barang"></textarea>
             </label>
 
-            <label>Status
+            <label>
+                Status
+
                 <select name="status" id="statusLaporan" required>
                     <option value="Aktif">Aktif</option>
                     <option value="Cocok/Ditemukan">Cocok/Ditemukan</option>
@@ -585,20 +653,32 @@ if (!$queryLaporan) {
             </label>
 
             <div class="aksi-modal-laporan">
-                <button type="button" id="batalModalLaporan">
+
+                <button
+                    type="button"
+                    id="batalModalLaporan">
+
                     Batal
+
                 </button>
 
                 <button type="submit">
                     Simpan Laporan
                 </button>
+
             </div>
 
         </form>
+
     </div>
+
 </div>
 
 <script src="../js/kelola-laporan.js"></script>
 
 </body>
 </html>
+
+<?php
+mysqli_stmt_close($stmt);
+?>

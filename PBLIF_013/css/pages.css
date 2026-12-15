@@ -672,3 +672,60 @@ tbody tr:last-child td {
 @media (max-width: 600px) {
   .admin-grid { grid-template-columns: 1fr; }
 }
+
+
+/* =====================================
+   HEADER DAFTAR LAPORAN ADMIN
+===================================== */
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+}
+
+/* Judul halaman sebelah kiri */
+.admin-page-heading {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+}
+
+.admin-page-heading h1 {
+    margin: 0 0 4px 0;
+}
+
+.admin-page-heading p {
+    margin: 0;
+}
+
+/* Notifikasi dan akun admin sebelah kanan */
+.admin-header .navbar-kanan {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 600px) {
+
+    .admin-header {
+        gap: 10px;
+    }
+
+    .admin-page-heading h1 {
+        font-size: 18px;
+    }
+
+    .admin-page-heading p {
+        font-size: 11px;
+    }
+
+    .admin-header .navbar-kanan {
+        gap: 10px;
+    }
+
+}

@@ -145,7 +145,6 @@ if (isset($_GET["pesan"])) {
             <a class="aktif" href="kategori-barang.php"><i class="fa-solid fa-tags"></i><span>Kategori Barang</span></a>
             <a href="laporan_statistik.php"><i class="fa-solid fa-chart-simple"></i><span>Laporan Statistik</span></a>
             <a href="data_pengguna.php"><i class="fa-solid fa-users"></i><span>Data Pengguna</span></a>
-            <a href="kelola_barang.php"><i class="fa-solid fa-cube"></i><span>Kelola Barang</span></a>
             <a href="../logout.php"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
     </nav>
 </aside>
