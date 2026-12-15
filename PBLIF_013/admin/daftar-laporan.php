@@ -13,12 +13,7 @@ if (!isset($_SESSION["id_user"]) || ($_SESSION["role"] ?? "") !== "admin") {
     exit;
 }
 
-
-$cari = trim($_GET["cari"] ?? "");
-$tipe = $_GET["tipe"] ?? "";
 $kategori = $_GET["kategori"] ?? "";
-$lokasi = trim($_GET["lokasi"] ?? "");
-$status = $_GET["status"] ?? "";
 
 $sql = "SELECT lb.id_laporan, lb.nama_barang, lb.tipe, lb.tanggal,
                lb.lokasi, lb.status, kb.nama_kategori,
@@ -30,35 +25,12 @@ $sql = "SELECT lb.id_laporan, lb.nama_barang, lb.tipe, lb.tanggal,
 $types = "";
 $params = [];
 
-if ($cari !== "") {
-    $sql .= " AND (lb.nama_barang LIKE ? OR p.nama LIKE ? OR p.nim LIKE ?)";
-    $keyword = "%" . $cari . "%";
-    $types .= "sss";
-    $params[] = $keyword;
-    $params[] = $keyword;
-    $params[] = $keyword;
-}
-if (in_array($tipe, ["Hilang", "Ditemukan"], true)) {
-    $sql .= " AND lb.tipe = ?";
-    $types .= "s";
-    $params[] = $tipe;
-}
 if ($kategori !== "" && ctype_digit((string)$kategori)) {
     $sql .= " AND lb.id_kategori = ?";
     $types .= "i";
     $params[] = (int)$kategori;
 }
-if ($lokasi !== "") {
-    $sql .= " AND lb.lokasi LIKE ?";
-    $types .= "s";
-    $params[] = "%" . $lokasi . "%";
-}
-$statusValid = ["Aktif", "Cocok/Ditemukan", "Dikembalikan", "Ditutup"];
-if (in_array($status, $statusValid, true)) {
-    $sql .= " AND lb.status = ?";
-    $types .= "s";
-    $params[] = $status;
-}
+
 $sql .= " ORDER BY lb.id_laporan DESC";
 
 $stmt = mysqli_prepare($conn, $sql);
@@ -91,7 +63,7 @@ function e($value) {
     <title>Daftar Laporan - Admin</title>
     <link rel="stylesheet" href="../css/pages.css">
     <link rel="stylesheet" href="../css/theme-global.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
 </head>
 <body>
 <aside class="sidebar">
@@ -101,21 +73,19 @@ function e($value) {
     </div>
     <nav>
         <a href="dashboard.php"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
-            <a class="aktif" href="daftar-laporan.php"><i class="fa-solid fa-clipboard-list"></i><span>Daftar Laporan</span></a>
-            <a href="kelola-laporan.php"><i class="fa-solid fa-file-pen"></i><span>Kelola Laporan</span></a>
-            <a href="kategori-barang.php"><i class="fa-solid fa-tags"></i><span>Kategori Barang</span></a>
-            <a href="laporan_statistik.php"><i class="fa-solid fa-file-pen"></i><span>Laporan Statistik</span></a>
-            <a href="data_pengguna.php"><i class="fa-solid fa-users"></i><span>Data Pengguna</span></a>
-            <a href="kelola_barang.php"><i class="fa-solid fa-cube"></i><span>Kelola Barang</span></a>
-            <a href="../logout.php"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+        <a class="aktif" href="daftar-laporan.php"><i class="fa-solid fa-clipboard-list"></i><span>Daftar Laporan</span></a>
+        <a href="kelola-laporan.php"><i class="fa-solid fa-file-pen"></i><span>Kelola Laporan</span></a>
+        <a href="kategori-barang.php"><i class="fa-solid fa-tags"></i><span>Kategori Barang</span></a>
+        <a href="laporan_statistik.php"><i class="fa-solid fa-file-pen"></i><span>Laporan Statistik</span></a>
+        <a href="data_pengguna.php"><i class="fa-solid fa-users"></i><span>Data Pengguna</span></a>
+        <a href="kelola_barang.php"><i class="fa-solid fa-cube"></i><span>Kelola Barang</span></a>
+        <a href="../logout.php"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
     </nav>
 </aside>
 <main class="konten">
     <header class="navbar">
-
       <div class="pencarian">
         <i class="fa-solid fa-magnifying-glass"></i>
-
         <input
           type="search"
           id="pencarian"
@@ -124,7 +94,6 @@ function e($value) {
       </div>
 
       <div class="navbar-kanan">
-
         <button
           type="button"
           class="tombol-notifikasi"
@@ -135,7 +104,6 @@ function e($value) {
         </button>
 
         <div class="akun-admin">
-
           <button
             type="button"
             class="tombol-admin"
@@ -152,36 +120,46 @@ function e($value) {
         </div>
       </div>
     </header>
+
     <section class="judul-halaman">
         <h1>Daftar Laporan</h1>
-        <p>Seluruh laporan barang hilang dan ditemukan yang masuk ke sistem.</p>
+        <p>Berikut adalah semua laporan barang hilang dan ditemukan</p>
     </section>
-    <form method="GET" class="filter-bar">
-        <input type="search" name="cari" placeholder="Cari barang / pelapor / NIM..." value="<?= e($cari) ?>">
-        <select name="tipe">
-            <option value="">Semua jenis</option>
-            <option value="Hilang" <?= $tipe === "Hilang" ? "selected" : "" ?>>Hilang</option>
-            <option value="Ditemukan" <?= $tipe === "Ditemukan" ? "selected" : "" ?>>Ditemukan</option>
-        </select>
+
+    <form method="GET" action="" class="filter-bar">
         <select name="kategori">
             <option value="">Semua kategori</option>
             <?php if ($kategoriResult): while ($kat = mysqli_fetch_assoc($kategoriResult)): ?>
-                <option value="<?= e($kat['id_kategori']) ?>" <?= (string)$kategori === (string)$kat['id_kategori'] ? "selected" : "" ?>><?= e($kat['nama_kategori']) ?></option>
+                <option value="<?= e($kat['id_kategori']) ?>" <?= (string)$kategori === (string)$kat['id_kategori'] ? "selected" : "" ?>>
+                    <?= e($kat['nama_kategori']) ?>
+                </option>
             <?php endwhile; endif; ?>
         </select>
-        <input type="text" name="lokasi" placeholder="Cari lokasi..." value="<?= e($lokasi) ?>">
-        <select name="status">
-            <option value="">Semua status</option>
-            <?php foreach ($statusValid as $pilihan): ?>
-                <option value="<?= e($pilihan) ?>" <?= $status === $pilihan ? "selected" : "" ?>><?= e($pilihan) ?></option>
-            <?php endforeach; ?>
-        </select>
-        <button type="submit" class="btn"><i class="fa-solid fa-magnifying-glass"></i> Cari</button>
-        <a href="daftar-laporan.php" class="btn">Reset</a>
+
+        <button type="submit" class="btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Cari
+        </button>
+
+        <a href="daftar-laporan.php" class="btn">
+            Reset
+        </a>
     </form>
+
     <div class="tabel-container">
         <table>
-            <thead><tr><th>Tanggal</th><th>Nama Barang</th><th>Jenis</th><th>Kategori</th><th>Lokasi</th><th>Pelapor</th><th>Status</th><th>Aksi</th></tr></thead>
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Nama Barang</th>
+                    <th>Jenis</th>
+                    <th>Kategori</th>
+                    <th>Lokasi</th>
+                    <th>Pelapor</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
             <tbody>
             <?php if ($laporanResult && mysqli_num_rows($laporanResult) > 0): ?>
                 <?php while ($row = mysqli_fetch_assoc($laporanResult)): ?>
