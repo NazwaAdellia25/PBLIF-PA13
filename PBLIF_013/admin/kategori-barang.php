@@ -149,49 +149,56 @@ if (isset($_GET["pesan"])) {
     </nav>
 </aside>
 <main class="konten">
-  <header class="navbar">
+  <header class="navbar admin-header">
 
-      <div class="pencarian">
-        <i class="fa-solid fa-magnifying-glass"></i>
+        <!-- Judul di sebelah kiri -->
+        <section class="judul-halaman admin-page-heading">
 
-        <input
-          type="search"
-          id="pencarian"
-          placeholder="Cari barang atau laporan..."
-        >
-      </div>
+            <h1>Kategori Barang</h1>
 
-      <div class="navbar-kanan">
+            <p>
+                Admin/Kategori Barang.
+            </p>
 
-        <button
-          type="button"
-          class="tombol-notifikasi"
-          id="tombolNotifikasi"
-          title="Notifikasi"
-        >
-          <i class="fa-regular fa-bell"></i>
-        </button>
+        </section>
 
-        <div class="akun-admin">
+        <!-- Notifikasi dan akun admin di sebelah kanan -->
+        <div class="navbar-kanan">
 
-          <button
-            type="button"
-            class="tombol-admin"
-            id="tombolAdmin"
-          >
-            <i class="fa-solid fa-circle-user"></i>
-            <strong>Admin</strong>
-            <span>⌄</span>
-          </button>
+            <button
+                type="button"
+                class="tombol-notifikasi"
+                id="tombolNotifikasi"
+                title="Notifikasi"
+            >
+                <i class="fa-regular fa-bell"></i>
+            </button>
 
-          <div class="menu-admin" id="menuAdmin">
-            <a href="../logout.php">Logout</a>
-          </div>
+            <div class="akun-admin">
+
+                <button
+                    type="button"
+                    class="tombol-admin"
+                    id="tombolAdmin"
+                >
+                    <i class="fa-solid fa-circle-user"></i>
+
+                    <strong>Admin</strong>
+
+                    <span>⌄</span>
+                </button>
+
+                <!-- Menu akun admin -->
+                <div class="menu-admin" id="menuAdmin">
+                    <a href="../logout.php">Logout</a>
+                </div>
+
+            </div>
+
         </div>
-      </div>
-</header>
 
-<section class="judul-halaman"><h1>Kategori Barang</h1><p>Admin / Kategori Barang</p></section>
+    </header>
+
 <section class="kontainer-kategori">
     <div class="bagian-atas">
         <div><h2>Daftar Kategori Barang</h2><p>Kelola kategori untuk laporan kehilangan dan penemuan barang.</p></div>
