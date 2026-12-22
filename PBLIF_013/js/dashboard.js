@@ -1,88 +1,70 @@
+document.addEventListener("DOMContentLoaded", function () {
+  const pencarian = document.getElementById("pencarian");
+  const daftarLaporan = document.getElementById("daftarLaporan");
+  const judulBagian = document.querySelector(".judul-laporan h2");
 
-// Mengambil elemen HTML
-const pencarian = document.getElementById("pencarian");
-const daftarLaporan = document.getElementById("daftarLaporan");
-const pesanKosong = document.getElementById("pesanKosong");
-const tombolAdmin = document.getElementById("tombolAdmin");
-const menuAdmin = document.getElementById("menuAdmin");
-const tombolNotifikasi = document.getElementById("tombolNotifikasi");
+  if (pencarian && daftarLaporan) {
+    const barisKosongBawaan = daftarLaporan.querySelector('tr[data-empty="true"]');
+    const barisData = Array.from(daftarLaporan.querySelectorAll("tr")).filter(
+      function (baris) {
+        return baris.cells.length >= 5 && baris.dataset.empty !== "true";
+      }
+    );
 
-// Fitur pencarian laporan
-pencarian.addEventListener("input", function () {
-  const kataKunci = pencarian.value.toLowerCase();
-  const barisLaporan = daftarLaporan.querySelectorAll("tr");
+    const barisKosong = document.createElement("tr");
+    barisKosong.innerHTML =
+      '<td colspan="5" style="text-align:center;">Data tidak ditemukan.</td>';
+    barisKosong.style.display = "none";
+    daftarLaporan.appendChild(barisKosong);
 
-  let jumlahDitemukan = 0;
-
-  barisLaporan.forEach(function (baris) {
-    const isiLaporan = baris.textContent.toLowerCase();
-
-    if (isiLaporan.includes(kataKunci)) {
-      baris.style.display = "";
-      jumlahDitemukan++;
-    } else {
-      baris.style.display = "none";
+    function normalisasi(teks) {
+      return teks.replace(/\s+/g, " ").trim().toLowerCase();
     }
-  });
 
-  // Menampilkan pesan jika laporan tidak ditemukan
-  if (jumlahDitemukan === 0) {
-    pesanKosong.style.display = "block";
-  } else {
-    pesanKosong.style.display = "none";
+    function saringLaporan() {
+      const kataKunci = normalisasi(pencarian.value);
+      const token = kataKunci === "" ? [] : kataKunci.split(" ");
+      let jumlahCocok = 0;
+
+      barisData.forEach(function (baris, index) {
+        if (kataKunci === "") {
+          baris.style.display = index < 5 ? "" : "none";
+          jumlahCocok++;
+        } else {
+          const isiBaris = normalisasi(baris.textContent);
+          const cocok = token.every(function (kata) {
+            return isiBaris.includes(kata);
+          });
+          baris.style.display = cocok ? "" : "none";
+          if (cocok) jumlahCocok++;
+        }
+      });
+
+      if (barisKosongBawaan) {
+        barisKosongBawaan.style.display =
+          barisData.length === 0 && kataKunci === "" ? "" : "none";
+      }
+
+      if (judulBagian) {
+        judulBagian.textContent =
+          kataKunci === ""
+            ? "Laporan Terbaru"
+            : `Hasil Pencarian: "${pencarian.value.trim()}"`;
+      }
+
+      barisKosong.style.display =
+        kataKunci !== "" && jumlahCocok === 0 ? "" : "none";
+    }
+
+    const form = pencarian.closest("form");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        saringLaporan();
+      });
+    }
+
+    pencarian.addEventListener("input", saringLaporan);
+    saringLaporan();
   }
 });
-
-// Membuka dan menutup menu Admin
-tombolAdmin.addEventListener("click", function () {
-  menuAdmin.classList.toggle("aktif");
-});
-
-// Menutup menu Admin ketika bagian luar diklik
-document.addEventListener("click", function (event) {
-  if (!event.target.closest(".akun-admin")) {
-    menuAdmin.classList.remove("aktif");
-  }
-});
-
-// Tombol notifikasi
-tombolNotifikasi.addEventListener("click", function () {
-  alert("Belum ada notifikasi baru.");
-});
-
-// Menghitung jumlah laporan pada kartu Dashboard
-function perbaruiKartu() {
-  // Mengambil data laporan dari localStorage
-  const dataLaporan = JSON.parse(
-    localStorage.getItem("daftarLaporan")
-  ) || [];
-
-  // Menghitung barang hilang
-  const jumlahHilang = dataLaporan.filter(function (laporan) {
-    return laporan.tipe === "Hilang";
-  }).length;
-
-  // Menghitung barang ditemukan
-  const jumlahDitemukan = dataLaporan.filter(function (laporan) {
-    return laporan.tipe === "Ditemukan";
-  }).length;
-
-  // Menghitung laporan yang masih diproses
-  const jumlahProses = dataLaporan.filter(function (laporan) {
-    return laporan.status !== "Selesai";
-  }).length;
-
-  // Menghitung laporan yang sudah selesai
-  const jumlahSelesai = dataLaporan.filter(function (laporan) {
-    return laporan.status === "Selesai";
-  }).length;
-
-  // Memperbarui angka pada kartu Dashboard
-  document.getElementById("jumlahHilang").textContent = jumlahHilang;
-  document.getElementById("jumlahDitemukan").textContent = jumlahDitemukan;
-  document.getElementById("jumlahProses").textContent = jumlahProses;
-  document.getElementById("jumlahSelesai").textContent = jumlahSelesai;
-}
-
-// Menjalankan penghitung saat Dashboard dibuka
-perbaruiKartu();

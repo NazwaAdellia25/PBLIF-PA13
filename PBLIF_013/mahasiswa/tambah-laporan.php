@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $nim = trim($_POST["nim"] ?? "");
     $kontak = trim($_POST["kontak"] ?? "");
 
-    if (
+   if (
         !in_array($tipe, ["Hilang", "Ditemukan"]) ||
         $namaBarang == "" ||
         $kategori <= 0 ||
@@ -28,6 +28,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $kontak == ""
     ) {
         $pesan = "Semua data wajib diisi dengan benar.";
+        $jenisPesan = "error";
+    } elseif (!ctype_digit($nim)) {
+        $pesan = "NIM/NIK hanya boleh berisi angka.";
+        $jenisPesan = "error";
+    } elseif (!preg_match('/^[0-9]+$/', $kontak)) {
+        // Uji 1: 0812abc!@#
+        $pesan = "Format kontak tidak valid.";
+        $jenisPesan = "error";
+    } elseif (strlen($kontak) < 10) {
+        // Uji 2: 08123
+        $pesan = "Panjang nomor minimal belum terpenuhi.";
+        $jenisPesan = "error";
+    } elseif (strlen($kontak) > 15) {
+        // Uji 3: 20 digit angka
+        $pesan = "Panjang nomor melebihi batas maksimal (maksimal 15 digit).";
         $jenisPesan = "error";
     } else {
         try {
@@ -263,14 +278,13 @@ $queryKategori = mysqli_query(
 
           <div>
             <label>NIM/NIK</label>
-            <input type="text" name="nim" placeholder="Masukkan NIM/NIK" required>
+            <input type="text" name="nim" inputmode="numeric" placeholder="Masukkan NIM/NIK" required>
           </div>
-
         </div>
 
         <div class="kontak-pelapor">
           <label>Kontak</label>
-          <input type="tel" name="kontak" placeholder="Nomor WhatsApp yang bisa dihubungi" required>
+          <input type="tel" name="kontak" inputmode="numeric" placeholder="Nomor WhatsApp yang bisa dihubungi" required>
         </div>
 
         <!-- Tombol -->

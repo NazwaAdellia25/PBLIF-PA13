@@ -40,17 +40,38 @@ $querySelesai = mysqli_query($conn, "
 ");
 $totalSelesai = mysqli_fetch_assoc($querySelesai)['total'];
 
-// Mengambil 5 laporan terbaru
-$queryTerbaru = mysqli_query($conn, "
-    SELECT
-        laporan_barang.*,
-        kategori_barang.nama_kategori
-    FROM laporan_barang
-    INNER JOIN kategori_barang
-        ON laporan_barang.id_kategori = kategori_barang.id_kategori
-    ORDER BY laporan_barang.id_laporan DESC
-    LIMIT 5
-");
+// Mengambil laporan (5 terbaru jika tidak mencari; semua yang cocok jika sedang mencari)
+if ($cari !== '') {
+    $stmtTerbaru = mysqli_prepare($conn, "
+        SELECT
+            laporan_barang.*,
+            kategori_barang.nama_kategori
+        FROM laporan_barang
+        LEFT JOIN kategori_barang
+            ON laporan_barang.id_kategori = kategori_barang.id_kategori
+        WHERE
+            laporan_barang.nama_barang LIKE ?
+            OR kategori_barang.nama_kategori LIKE ?
+            OR laporan_barang.lokasi LIKE ?
+            OR laporan_barang.tipe LIKE ?
+            OR laporan_barang.status LIKE ?
+        ORDER BY laporan_barang.id_laporan DESC
+    ");
+    $like = "%" . $cari . "%";
+    mysqli_stmt_bind_param($stmtTerbaru, "sssss", $like, $like, $like, $like, $like);
+    mysqli_stmt_execute($stmtTerbaru);
+    $queryTerbaru = mysqli_stmt_get_result($stmtTerbaru);
+} else {
+    $queryTerbaru = mysqli_query($conn, "
+        SELECT
+            laporan_barang.*,
+            kategori_barang.nama_kategori
+        FROM laporan_barang
+        LEFT JOIN kategori_barang
+            ON laporan_barang.id_kategori = kategori_barang.id_kategori
+        ORDER BY laporan_barang.id_laporan DESC
+    ");
+}
 ?>
 
 
@@ -112,15 +133,15 @@ $queryTerbaru = mysqli_query($conn, "
 
         <!-- Navbar -->
         <header class="navbar">
-            <form action="daftar-laporan.php" method="GET" class="pencarian">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input
-                    type="search"
-                    name="cari"
-                    id="pencarian"
-                    placeholder="Cari barang atau laporan..."
-                    value="<?= htmlspecialchars($cari) ?>">
-            </form>
+            <form action="dashboard.php" method="GET" class="pencarian">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input
+        type="search"
+        name="cari"
+        id="pencarian"
+        placeholder="Cari nama, kategori, lokasi, tipe, atau status..."
+        value="<?= htmlspecialchars($cari) ?>">
+</form>
         </header>
 
         <!-- Judul Dashboard -->
@@ -165,71 +186,61 @@ $queryTerbaru = mysqli_query($conn, "
 
         </section>
 
-        <!-- Laporan terbaru -->
+        <!-- Laporan terbaru / hasil pencarian -->
         <section class="bagian-laporan">
 
             <div class="judul-laporan">
-                <h2>Laporan Terbaru</h2>
+                <h2><?= $cari !== '' ? 'Hasil Pencarian: "' . htmlspecialchars($cari) . '"' : 'Laporan Terbaru' ?></h2>
 
-                <a href="daftar-laporan.php">
-                    Lihat Semua
-                    <i class="fa-solid fa-chevron-right"></i>
-                </a>
+                <?php if ($cari !== ''): ?>
+                    <a href="dashboard.php">Reset</a>
+                <?php else: ?>
+                    <a href="daftar-laporan.php">
+                        Lihat Semua
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                <?php endif; ?>
             </div>
 
             <div class="tabel-container">
-
                 <table>
                     <thead>
                         <tr>
-                            <th>Tanggal</th>
-                            <th>Nama Barang</th>
+                            <th>Nama</th>
                             <th>Kategori</th>
+                            <th>Lokasi</th>
+                            <th>Tipe</th>
                             <th>Status</th>
                         </tr>
                     </thead>
 
                     <tbody id="daftarLaporan">
-
                         <?php if (mysqli_num_rows($queryTerbaru) > 0): ?>
-
                             <?php while ($laporan = mysqli_fetch_assoc($queryTerbaru)): ?>
-
                                 <tr>
-                                    <td>
-                                        <?= date("d M Y", strtotime($laporan['tanggal'])) ?>
-                                    </td>
-
-                                    <td>
-                                        <?= htmlspecialchars($laporan['nama_barang']) ?>
-                                    </td>
-
-                                    <td>
-                                        <?= htmlspecialchars($laporan['nama_kategori']) ?>
-                                    </td>
-
+                                    <td><?= htmlspecialchars($laporan['nama_barang']) ?></td>
+                                    <td><?= htmlspecialchars($laporan['nama_kategori'] ?? '-') ?></td>
+                                    <td><?= htmlspecialchars($laporan['lokasi'] ?? '-') ?></td>
+                                    <td><?= htmlspecialchars($laporan['tipe'] ?? '-') ?></td>
                                     <td>
                                         <span class="status">
                                             <?= htmlspecialchars($laporan['status']) ?>
                                         </span>
                                     </td>
                                 </tr>
-
                             <?php endwhile; ?>
-
                         <?php else: ?>
-
                             <tr>
-                                <td colspan="4" style="text-align:center;">
-                                    Belum ada laporan.
+                                <td colspan="5" style="text-align:center;">
+                                    <?= $cari !== '' ? 'Data tidak ditemukan.' : 'Belum ada laporan.' ?>
                                 </td>
                             </tr>
-
                         <?php endif; ?>
                     </tbody>
                 </table>
             </div>
         </section>
     </main>
+    <script src="../js/dashboard.js"></script>
 </body>
 </html>
