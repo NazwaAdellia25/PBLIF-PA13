@@ -133,15 +133,6 @@ function e($value) {
         <!-- Notifikasi dan akun admin di sebelah kanan -->
         <div class="navbar-kanan">
 
-            <button
-                type="button"
-                class="tombol-notifikasi"
-                id="tombolNotifikasi"
-                title="Notifikasi"
-            >
-                <i class="fa-regular fa-bell"></i>
-            </button>
-
             <div class="akun-admin">
 
                 <button

@@ -140,12 +140,6 @@ $persenAdmin = $totalPengguna > 0
 
             <div class="header-kanan">
 
-                <button type="button"
-                        class="tombol-notifikasi"
-                        title="Notifikasi">
-                    <i class="fa-regular fa-bell"></i>
-                </button>
-
                 <div class="akun-admin">
                     <i class="fa-solid fa-circle-user"></i>
                     <strong>Admin</strong>

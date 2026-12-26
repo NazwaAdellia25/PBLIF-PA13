@@ -1,3 +1,4 @@
+
 /* Pengaturan dasar */
 * {
   box-sizing: border-box;
@@ -126,13 +127,6 @@ nav a.aktif {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.tombol-notifikasi {
-  border: none;
-  background: transparent;
-  font-size: 20px;
-  cursor: pointer;
 }
 
 .akun-admin {
@@ -335,7 +329,6 @@ td {
   color: #b45309;
   border-color: yellow;
 }
-
 
 /* Tampilan layar kecil */
 @media (max-width: 750px) {

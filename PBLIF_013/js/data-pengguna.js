@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modal = $('modalPengguna'), form = $('formPengguna');
   const initials = name => name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
   const save = () => localStorage.setItem(key, JSON.stringify(users));
+
   function render() {
     const q = ($('cariPengguna').value || $('pencarianGlobal').value).toLowerCase().trim();
     const role = $('filterPeran').value, status = $('filterStatus').value;
@@ -38,19 +39,87 @@ document.addEventListener('DOMContentLoaded', () => {
     $('nomorHalaman').textContent=page;
     $('halSebelumnya').disabled=page<=1; $('halBerikutnya').disabled=page>=pages;
   }
+
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  function openModal(user=null){editingId=user?.id??null;$('judulModal').textContent=user?'Edit Pengguna':'Tambah Pengguna';$('nama').value=user?.nama||'';$('nomorIdentitas').value=user?.nomor||'';$('email').value=user?.email||'';$('peran').value=user?.peran||'Mahasiswa';$('status').value=user?.status||'Aktif';modal.hidden=false;$('nama').focus();}
+
+  function openModal(user=null){
+    editingId=user?.id??null;
+    $('judulModal').textContent=user?'Edit Pengguna':'Tambah Pengguna';
+    $('nama').value=user?.nama||'';
+    $('nomorIdentitas').value=user?.nomor||'';
+    $('email').value=user?.email||'';
+    $('peran').value=user?.peran||'Mahasiswa';
+    $('status').value=user?.status||'Aktif';
+    modal.hidden=false;
+    $('nama').focus();
+  }
+
   function closeModal(){modal.hidden=true;form.reset();editingId=null;}
+
   $('tambahPengguna').addEventListener('click',()=>openModal());
   ['tutupModal','batalModal'].forEach(id=>$(id).addEventListener('click',closeModal));
   modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
-  form.addEventListener('submit',e=>{e.preventDefault();const user={id:editingId??Date.now(),nama:$('nama').value.trim(),nomor:$('nomorIdentitas').value.trim(),email:$('email').value.trim(),peran:$('peran').value,status:$('status').value};if(editingId!==null){users=users.map(u=>u.id===editingId?user:u);}else{users.push(user);}save();closeModal();page=1;render();});
-  $('daftarPengguna').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit){openModal(users.find(u=>u.id===Number(edit.dataset.edit)));}if(del){const id=Number(del.dataset.delete),u=users.find(x=>x.id===id);if(confirm(`Hapus pengguna ${u.nama}?`)){users=users.filter(x=>x.id!==id);save();render();}}});
-  ['cariPengguna','pencarianGlobal','filterPeran','filterStatus'].forEach(id=>$(id).addEventListener('input',()=>{page=1;render();}));
-  $('halSebelumnya').addEventListener('click',()=>{page=Math.max(1,page-1);render();});
-  $('halBerikutnya').addEventListener('click',()=>{page++;render();});
-  $('tombolAdmin').addEventListener('click',e=>{e.stopPropagation();$('menuAdmin').classList.toggle('aktif');});
-  document.addEventListener('click',e=>{if(!e.target.closest('.akun-admin'))$('menuAdmin').classList.remove('aktif');});
-  $('tombolNotifikasi').addEventListener('click',()=>alert('Belum ada notifikasi baru.'));
-  save(); render();
+
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const user={
+      id:editingId??Date.now(),
+      nama:$('nama').value.trim(),
+      nomor:$('nomorIdentitas').value.trim(),
+      email:$('email').value.trim(),
+      peran:$('peran').value,
+      status:$('status').value
+    };
+    if(editingId!==null){
+      users=users.map(u=>u.id===editingId?user:u);
+    }else{
+      users.push(user);
+    }
+    save();
+    closeModal();
+    page=1;
+    render();
+  });
+
+  $('daftarPengguna').addEventListener('click',e=>{
+    const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');
+    if(edit){
+      openModal(users.find(u=>u.id===Number(edit.dataset.edit)));
+    }
+    if(del){
+      const id=Number(del.dataset.delete),u=users.find(x=>x.id===id);
+      if(confirm(`Hapus pengguna ${u.nama}?`)){
+        users=users.filter(x=>x.id!==id);
+        save();
+        render();
+      }
+    }
+  });
+
+  ['cariPengguna','pencarianGlobal','filterPeran','filterStatus'].forEach(id=>$(id).addEventListener('input',()=>{
+    page=1;
+    render();
+  }));
+
+  $('halSebelumnya').addEventListener('click',()=>{
+    page=Math.max(1,page-1);
+    render();
+  });
+
+  $('halBerikutnya').addEventListener('click',()=>{
+    page++;
+    render();
+  });
+
+  $('tombolAdmin').addEventListener('click',e=>{
+    e.stopPropagation();
+    $('menuAdmin').classList.toggle('aktif');
+  });
+
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.akun-admin'))$('menuAdmin').classList.remove('aktif');
+  });
+
+  save();
+  render();
 });

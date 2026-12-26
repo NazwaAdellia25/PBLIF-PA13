@@ -241,17 +241,6 @@ function e($value) {
             <!-- BAGIAN KANAN -->
             <div class="navbar-kanan">
 
-                <!-- NOTIFIKASI -->
-                <button
-                    type="button"
-                    class="tombol-notifikasi"
-                    title="Notifikasi">
-
-                    <i class="fa-regular fa-bell"></i>
-
-                </button>
-
-
                 <!-- AKUN ADMIN -->
                 <div class="akun-admin">
 
