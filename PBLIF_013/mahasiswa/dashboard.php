@@ -1,5 +1,5 @@
-
 <?php
+session_start()
 require_once "../koneksi.php";
 
 $cari = trim($_GET['cari'] ?? '');
