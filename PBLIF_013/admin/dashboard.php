@@ -103,29 +103,15 @@ if ($cari !== '') {
         </div>
 
         
-<nav>
-   <a href="dashboard.php" class="aktif">
-        <i class="fa-solid fa-house"></i>
-        <span>Dashboard</span>
-    </a>
-
-    <a href="tambah-laporan.php">
-        <i class="fa-solid fa-file-circle-plus"></i>
-        <span>Tambah Laporan</span>
-    </a>
-
-    <a href="daftar-laporan.php">
-        <i class="fa-solid fa-clipboard-list"></i>
-        <span>Daftar Laporan</span>
-    </a>
-
-    <a href="detail.php">
-        <i class="fa-solid fa-clipboard-check"></i>
-        <span>Detail</span>
-    </a>
-</nav>
-
-
+ <nav>
+            <a class="aktif" href="dashboard.php"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+            <a href="daftar-laporan.php"><i class="fa-solid fa-clipboard-list"></i><span>Daftar Laporan</span></a>
+            <a href="kelola-laporan.php"><i class="fa-solid fa-file-pen"></i><span>Kelola Laporan</span></a>
+            <a href="kategori-barang.php"><i class="fa-solid fa-tags"></i><span>Kategori Barang</span></a>
+            <a href="laporan_statistik.php"><i class="fa-solid fa-chart-simple"></i><span>Laporan Statistik</span></a>
+            <a href="data_pengguna.php"><i class="fa-solid fa-users"></i><span>Data Pengguna</span></a>
+            <a href="../logout.php"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+        </nav>
     </aside>
 
     <!-- Konten utama -->
