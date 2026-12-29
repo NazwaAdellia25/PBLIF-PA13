@@ -45,7 +45,7 @@ if (isset($conn) && $conn) {
             <a href="index.php" class="landing-brand">
                 <img src="img/logo.png" alt="Logo Aplikasi">
                 <div>
-                    <strong>TEMAN KAMPUS</strong>
+                    <strong>APLIKASI TEMUAN BARANG HILANG DILINGKUNGAN KAMPUS</strong>
                 </div>
             </a>
 

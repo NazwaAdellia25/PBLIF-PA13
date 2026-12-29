@@ -177,19 +177,14 @@ if (isset($_GET["pesan"])) {
                     <i class="fa-solid fa-circle-user"></i>
 
                     <strong>Admin</strong>
-
                     <span>⌄</span>
                 </button>
-
                 <!-- Menu akun admin -->
                 <div class="menu-admin" id="menuAdmin">
                     <a href="../logout.php">Logout</a>
                 </div>
-
             </div>
-
         </div>
-
     </header>
 
 <section class="kontainer-kategori">
