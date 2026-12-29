@@ -47,7 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Temuan Barang Hilang</title>
+    <title>Login Teman Kampus</title>
 
     <link rel="stylesheet" href="css/login.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
@@ -59,10 +59,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <img src="img/logo.png" alt="Logo Temuan Barang Hilang">
         </div>
 
-        <h1>Temuan Barang Hilang</h1>
+        <h1>Teman Kampus</h1>
 
         <p class="description">
-            Detail laporan barang hilang dan ditemukan
+            Laporkan barang hilang dan temuan
             di lingkungan kampus.
         </p>
 

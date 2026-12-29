@@ -1,6 +1,5 @@
 /* =========================================================
-   TEMA GLOBAL BIRU-ABU — mengikuti desain referensi Dashboard
-   Diterapkan ke seluruh halaman aplikasi.
+   TEMA GLOBAL BIRU-ABU — ABU
    ========================================================= */
 :root{
   --theme-bg:#f3f6fb;
@@ -188,6 +187,7 @@ html, body {
   .sidebar .logo p,
   .logo p {
     display: none !important;
+    
   }
 }
 

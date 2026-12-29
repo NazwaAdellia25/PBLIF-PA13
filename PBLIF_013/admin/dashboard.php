@@ -96,9 +96,9 @@ if ($cari !== '') {
             <img src="../img/logo.png" alt="Logo aplikasi">
 
             <p>
-                <strong>APLIKASI TEMUAN BARANG<br>
+                <strong> APLIKASI TEMUAN BARANG<br>
                 HILANG DI LINGKUNGAN<br>
-                KAMPUS</strong>
+                KAMPUS </strong>
             </p>
         </div>
 

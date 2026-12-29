@@ -136,7 +136,9 @@ if (isset($_GET["pesan"])) {
 <aside class="sidebar">
     <div class="logo">
         <img src="../img/logo.png" alt="Logo aplikasi">
-        <p><strong>APLIKASI TEMUAN BARANG<br>HILANG DI LINGKUNGAN<br>KAMPUS</strong></p>
+        <p><strong>APLIKASI TEMUAN BARANG<br>
+                HILANG DI LINGKUNGAN<br>
+                KAMPUS</strong></p>
     </div>
     <nav>
         <a href="dashboard.php"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>

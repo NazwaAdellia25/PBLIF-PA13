@@ -78,11 +78,9 @@ $persenAdmin = $totalPengguna > 0
             <img src="../img/logo.png" alt="Logo aplikasi">
 
             <p>
-                <strong>
-                    APLIKASI TEMUAN BARANG<br>
-                    HILANG DI LINGKUNGAN<br>
-                    KAMPUS
-                </strong>
+                <strong>APLIKASI TEMUAN BARANG<br>
+                HILANG DI LINGKUNGAN<br>
+                KAMPUS</strong>
             </p>
         </div>
 
