@@ -1,140 +1,231 @@
 <?php
 session_start();
 
-// Mencegah halaman tampil dari cache setelah logout
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
-header("Cache-Control: post-check=0, pre-check=0", false);
 header("Pragma: no-cache");
 
-// Koneksi database
 require_once "../koneksi.php";
 
-// Memeriksa hak akses admin
-if (!isset($_SESSION["id_user"]) || ($_SESSION["role"] ?? "") !== "admin") {
-    header("Location: ../login.php");
-    exit;
+/* =====================================
+   FUNGSI BANTUAN
+===================================== */
+
+// Fungsi keamanan untuk menampilkan data
+function e($value) {
+    return htmlspecialchars((string)$value, ENT_QUOTES, "UTF-8");
 }
 
-// Fungsi menghitung jumlah data
-function totalData($conn, $sql) {
-    $hasil = mysqli_query($conn, $sql);
+// Fungsi memeriksa format tanggal
+function validDate($date) {
+    if (!is_string($date)) {
+        return false;
+    }
 
-    if (!$hasil) {
+    $d = DateTime::createFromFormat("!Y-m-d", $date);
+
+    return $d && $d->format("Y-m-d") === $date;
+}
+
+// Fungsi mengambil satu data
+function ambilSatu($conn, $sql, $mulai, $akhir) {
+    $stmt = mysqli_prepare($conn, $sql);
+
+    if (!$stmt) {
         die("Query gagal: " . mysqli_error($conn));
     }
 
-    $data = mysqli_fetch_assoc($hasil);
-    return (int) $data["total"];
+    mysqli_stmt_bind_param($stmt, "ss", $mulai, $akhir);
+    mysqli_stmt_execute($stmt);
+
+    $result = mysqli_stmt_get_result($stmt);
+    $data = mysqli_fetch_assoc($result);
+
+    mysqli_stmt_close($stmt);
+
+    return $data ?: [];
 }
 
-// Menghitung ringkasan laporan
-$totalLaporan = totalData(
-    $conn,
-    "SELECT COUNT(*) AS total FROM laporan_barang"
-);
+// Fungsi mengambil banyak data
+function ambilBanyak($conn, $sql, $mulai, $akhir) {
+    $stmt = mysqli_prepare($conn, $sql);
 
-$totalHilang = totalData(
-    $conn,
-    "SELECT COUNT(*) AS total FROM laporan_barang WHERE tipe = 'Hilang'"
-);
+    if (!$stmt) {
+        die("Query gagal: " . mysqli_error($conn));
+    }
 
-$totalDitemukan = totalData(
-    $conn,
-    "SELECT COUNT(*) AS total FROM laporan_barang WHERE tipe = 'Ditemukan'"
-);
+    mysqli_stmt_bind_param($stmt, "ss", $mulai, $akhir);
+    mysqli_stmt_execute($stmt);
 
-$totalDikembalikan = totalData(
-    $conn,
-    "SELECT COUNT(*) AS total FROM laporan_barang WHERE status = 'Dikembalikan'"
-);
+    $result = mysqli_stmt_get_result($stmt);
 
-// Statistik kategori barang
-$kategori = mysqli_query($conn, "
+    $data = [];
+
+    while ($row = mysqli_fetch_assoc($result)) {
+        $data[] = $row;
+    }
+
+    mysqli_stmt_close($stmt);
+
+    return $data;
+}
+
+// Menghitung persentase
+function persen($angka, $total) {
+    return $total > 0
+        ? round(($angka / $total) * 100)
+        : 0;
+}
+
+// Menentukan warna status
+function statusClass($status) {
+    $status = strtolower((string)$status);
+
+    if ($status === "aktif") {
+        return "aktif";
+    }
+
+    if ($status === "cocok") {
+        return "cocok";
+    }
+
+    if (
+        $status === "dikembalikan" ||
+        $status === "ditutup" ||
+        $status === "selesai"
+    ) {
+        return "selesai";
+    }
+
+    return "netral";
+}
+
+/* =====================================
+   FILTER PERIODE TANGGAL
+===================================== */
+
+$tahunIni = date("Y");
+
+$tanggalMulai = $_GET["mulai"] ?? ($tahunIni . "-01-01");
+$tanggalAkhir = $_GET["akhir"] ?? ($tahunIni . "-12-31");
+
+if (!validDate($tanggalMulai)) {
+    $tanggalMulai = $tahunIni . "-01-01";
+}
+
+if (!validDate($tanggalAkhir)) {
+    $tanggalAkhir = $tahunIni . "-12-31";
+}
+
+if ($tanggalMulai > $tanggalAkhir) {
+    [$tanggalMulai, $tanggalAkhir] =
+        [$tanggalAkhir, $tanggalMulai];
+}
+
+/* =====================================
+   STATISTIK UTAMA
+===================================== */
+
+$ringkasan = ambilSatu($conn, "
+    SELECT
+        COUNT(*) AS total,
+        COALESCE(SUM(tipe = 'Hilang'), 0) AS hilang,
+        COALESCE(SUM(tipe = 'Ditemukan'), 0) AS ditemukan,
+        COALESCE(
+            SUM(status IN ('Dikembalikan', 'Ditutup', 'Selesai')), 0
+        ) AS selesai
+    FROM laporan_barang
+    WHERE DATE(tanggal) BETWEEN ? AND ?
+", $tanggalMulai, $tanggalAkhir);
+
+$totalLaporan = (int)($ringkasan["total"] ?? 0);
+$totalHilang = (int)($ringkasan["hilang"] ?? 0);
+$totalDitemukan = (int)($ringkasan["ditemukan"] ?? 0);
+$totalSelesai = (int)($ringkasan["selesai"] ?? 0);
+
+/* =====================================
+   STATISTIK KATEGORI BARANG
+===================================== */
+
+$kategoriData = ambilBanyak($conn, "
     SELECT
         k.nama_kategori,
         COUNT(l.id_laporan) AS jumlah
     FROM kategori_barang k
     LEFT JOIN laporan_barang l
         ON k.id_kategori = l.id_kategori
+        AND DATE(l.tanggal) BETWEEN ? AND ?
     GROUP BY k.id_kategori, k.nama_kategori
+    HAVING jumlah > 0
     ORDER BY jumlah DESC
-");
+", $tanggalMulai, $tanggalAkhir);
 
-// Statistik berdasarkan status
-$status = mysqli_query($conn, "
-    SELECT
-        status,
-        COUNT(*) AS jumlah
-    FROM laporan_barang
-    GROUP BY status
-    ORDER BY jumlah DESC
-");
+/* =====================================
+   STATISTIK LAPORAN BULANAN
+===================================== */
 
-// Statistik laporan bulanan
-$bulanan = mysqli_query($conn, "
+$bulananData = ambilBanyak($conn, "
     SELECT
         DATE_FORMAT(tanggal, '%Y-%m') AS bulan,
-        COUNT(*) AS jumlah
+        SUM(tipe = 'Hilang') AS hilang,
+        SUM(tipe = 'Ditemukan') AS ditemukan
     FROM laporan_barang
-    WHERE tanggal >= DATE_SUB(CURDATE(), INTERVAL 11 MONTH)
+    WHERE DATE(tanggal) BETWEEN ? AND ?
     GROUP BY DATE_FORMAT(tanggal, '%Y-%m')
-    ORDER BY bulan
-");
+    ORDER BY bulan ASC
+", $tanggalMulai, $tanggalAkhir);
 
-// Lima barang paling sering dilaporkan
-$teratas = mysqli_query($conn, "
+/* =====================================
+   RINGKASAN LAPORAN TERBARU
+===================================== */
+
+$laporanTerbaru = ambilBanyak($conn, "
     SELECT
-        nama_barang,
-        COUNT(*) AS jumlah
-    FROM laporan_barang
-    GROUP BY nama_barang
-    ORDER BY jumlah DESC
-    LIMIT 5
-");
+        l.id_laporan,
+        l.nama_barang,
+        l.tipe,
+        l.lokasi,
+        l.status,
+        l.tanggal,
+        k.nama_kategori
+    FROM laporan_barang l
+    LEFT JOIN kategori_barang k
+        ON l.id_kategori = k.id_kategori
+    WHERE DATE(l.tanggal) BETWEEN ? AND ?
+    ORDER BY l.tanggal DESC, l.id_laporan DESC
+    LIMIT 8
+", $tanggalMulai, $tanggalAkhir);
 
-// Memeriksa hasil query
-if (!$kategori || !$status || !$bulanan || !$teratas) {
-    die("Gagal mengambil data statistik: " . mysqli_error($conn));
-}
+/* =====================================
+   MENYIAPKAN DATA GRAFIK BULANAN
+===================================== */
 
-// Menyiapkan data grafik kategori
-$kategoriLabels = [];
-$kategoriData = [];
-
-while ($k = mysqli_fetch_assoc($kategori)) {
-    $kategoriLabels[] = $k["nama_kategori"];
-    $kategoriData[] = (int) $k["jumlah"];
-}
-
-// Menyiapkan data grafik status
-$statusLabels = [];
-$statusData = [];
-
-while ($s = mysqli_fetch_assoc($status)) {
-    $statusLabels[] = $s["status"];
-    $statusData[] = (int) $s["jumlah"];
-}
-
-// Menyiapkan data grafik bulanan
 $bulanLabels = [];
-$bulanData = [];
+$hilangBulanan = [];
+$ditemukanBulanan = [];
 
-while ($b = mysqli_fetch_assoc($bulanan)) {
-    $bulanLabels[] = $b["bulan"];
-    $bulanData[] = (int) $b["jumlah"];
+foreach ($bulananData as $row) {
+    $waktu = DateTime::createFromFormat("!Y-m", $row["bulan"]);
+
+    $bulanLabels[] = $waktu
+        ? $waktu->format("M Y")
+        : $row["bulan"];
+
+    $hilangBulanan[] = (int)$row["hilang"];
+    $ditemukanBulanan[] = (int)$row["ditemukan"];
 }
 
-// Menyiapkan data barang teratas
-$barangTeratas = [];
+/* =====================================
+   MENYIAPKAN DATA GRAFIK KATEGORI
+===================================== */
 
-while ($t = mysqli_fetch_assoc($teratas)) {
-    $barangTeratas[] = $t;
+$kategoriLabels = [];
+$kategoriJumlah = [];
+
+foreach ($kategoriData as $row) {
+    $kategoriLabels[] = $row["nama_kategori"];
+    $kategoriJumlah[] = (int)$row["jumlah"];
 }
 
-// Fungsi keamanan output
-function e($value) {
-    return htmlspecialchars((string)$value, ENT_QUOTES, "UTF-8");
-}
 ?>
 
 <!DOCTYPE html>
@@ -147,695 +238,630 @@ function e($value) {
     <title>Laporan Statistik - Admin</title>
 
     <link rel="stylesheet" href="../css/pages.css">
-    <link rel="stylesheet" href="../css/laporan-statistik.css">
     <link rel="stylesheet" href="../css/theme-global.css">
+    <link rel="stylesheet" href="../css/laporan-statistik.css">
 
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+<!-- SIDEBAR -->
+<aside class="sidebar">
 
-        <div class="logo">
+    <div class="logo">
+        <img src="../img/logo.png" alt="Logo aplikasi">
 
-            <img src="../img/logo.png" alt="Logo aplikasi">
+        <p>
+            <strong>
+                APLIKASI TEMUAN BARANG<br>
+                HILANG DI LINGKUNGAN<br>
+                KAMPUS
+            </strong>
+        </p>
+    </div>
+
+    <nav>
+
+        <a href="dashboard.php">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="daftar-laporan.php">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <span>Daftar Laporan</span>
+        </a>
+
+        <a href="kelola-laporan.php">
+            <i class="fa-solid fa-file-pen"></i>
+            <span>Kelola Laporan</span>
+        </a>
+
+        <a href="kategori-barang.php">
+            <i class="fa-solid fa-tags"></i>
+            <span>Kategori Barang</span>
+        </a>
+
+        <a class="aktif" href="laporan_statistik.php">
+            <i class="fa-solid fa-chart-simple"></i>
+            <span>Laporan Statistik</span>
+        </a>
+
+        <a href="data_pengguna.php">
+            <i class="fa-solid fa-users"></i>
+            <span>Data Pengguna</span>
+        </a>
+
+        <a href="../logout.php">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- KONTEN UTAMA -->
+<main class="konten statistik-konten">
+
+    <!-- HEADER -->
+    <header class="navbar statistik-navbar">
+
+        <div class="judul-halaman">
+            <h1>Laporan Statistik</h1>
 
             <p>
-                <strong>
-                    APLIKASI TEMUAN BARANG<br>
-                    HILANG DI LINGKUNGAN<br>
-                    KAMPUS
-                </strong>
+                Ringkasan dan analisis laporan barang hilang
+                dan ditemukan.
             </p>
+        </div>
+
+        <div class="navbar-kanan">
+
+            <div class="akun-admin">
+
+                <button type="button"
+                    class="tombol-admin"
+                    id="tombolAdmin">
+
+                    <i class="fa-solid fa-circle-user"></i>
+                    <strong>Admin</strong>
+                    <span>⌄</span>
+
+                </button>
+
+                <div class="menu-admin" id="menuAdmin">
+                    <a href="../logout.php">Logout</a>
+                </div>
+
+            </div>
 
         </div>
 
-        <nav>
+    </header>
 
-            <a href="dashboard.php">
-                <i class="fa-solid fa-house"></i>
-                <span>Dashboard</span>
+
+    <!-- FILTER PERIODE -->
+    <section class="filter-periode">
+
+        <form method="GET"
+            action="laporan_statistik.php"
+            class="form-periode">
+
+            <label for="mulai">Periode:</label>
+
+            <div class="input-tanggal">
+
+                <i class="fa-regular fa-calendar"></i>
+
+                <input type="date"
+                    id="mulai"
+                    name="mulai"
+                    value="<?= e($tanggalMulai) ?>"
+                    required>
+
+            </div>
+
+            <span class="pemisah-tanggal">sampai</span>
+
+            <div class="input-tanggal">
+
+                <i class="fa-regular fa-calendar"></i>
+
+                <input type="date"
+                    id="akhir"
+                    name="akhir"
+                    value="<?= e($tanggalAkhir) ?>"
+                    required>
+
+            </div>
+
+            <button type="submit" class="btn-filter">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Filter
+            </button>
+
+            <a href="laporan_statistik.php" class="btn-reset">
+                Reset
             </a>
+
+        </form>
+
+        <p class="keterangan-periode">
+            Menampilkan data
+            <?= e(date("d/m/Y", strtotime($tanggalMulai))) ?>
+            –
+            <?= e(date("d/m/Y", strtotime($tanggalAkhir))) ?>
+        </p>
+
+    </section>
+
+
+    <!-- KARTU STATISTIK -->
+    <section class="kartu-statistik">
+
+        <a href="kelola-laporan.php"
+            class="stat-card biru">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-box"></i>
+            </div>
+
+            <div class="stat-info">
+                <span>Total Laporan</span>
+                <strong><?= $totalLaporan ?></strong>
+                <small>Seluruh laporan pada periode</small>
+            </div>
+
+        </a>
+
+
+        <a href="kelola-laporan.php?tipe=Hilang"
+            class="stat-card hijau">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div class="stat-info">
+                <span>Barang Hilang</span>
+                <strong><?= $totalHilang ?></strong>
+
+                <small>
+                    <?= persen($totalHilang, $totalLaporan) ?>%
+                    dari total laporan
+                </small>
+            </div>
+
+        </a>
+
+
+        <a href="kelola-laporan.php?tipe=Ditemukan"
+            class="stat-card ungu">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div class="stat-info">
+                <span>Barang Ditemukan</span>
+                <strong><?= $totalDitemukan ?></strong>
+
+                <small>
+                    <?= persen($totalDitemukan, $totalLaporan) ?>%
+                    dari total laporan
+                </small>
+            </div>
+
+        </a>
+
+
+        <a href="kelola-laporan.php?status=Dikembalikan"
+            class="stat-card jingga">
+
+            <div class="stat-icon">
+                <i class="fa-regular fa-circle-check"></i>
+            </div>
+
+            <div class="stat-info">
+                <span>Selesai</span>
+                <strong><?= $totalSelesai ?></strong>
+
+                <small>
+                    <?= persen($totalSelesai, $totalLaporan) ?>%
+                    dari total laporan
+                </small>
+            </div>
+
+        </a>
+
+    </section>
+
+
+    <!-- GRAFIK STATISTIK -->
+    <section class="stat-grid">
+
+        <!-- GRAFIK LAPORAN -->
+        <article class="panel-stat panel-bulanan">
+
+            <div class="panel-stat-header">
+
+                <div>
+                    <h2>
+                        <i class="fa-solid fa-chart-column"></i>
+                        Grafik Laporan
+                    </h2>
+
+                    <p>
+                        Perbandingan laporan hilang dan ditemukan.
+                    </p>
+                </div>
+
+                <div class="legenda-grafik">
+
+                    <span>
+                        <i class="dot dot-biru"></i>
+                        Hilang
+                    </span>
+
+                    <span>
+                        <i class="dot dot-hijau"></i>
+                        Ditemukan
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="area-grafik">
+                <canvas id="grafikBulanan"></canvas>
+            </div>
+
+        </article>
+
+
+        <!-- GRAFIK KATEGORI -->
+        <article class="panel-stat panel-kategori">
+
+            <div class="panel-stat-header">
+
+                <div>
+                    <h2>
+                        <i class="fa-solid fa-chart-pie"></i>
+                        Distribusi Kategori Barang
+                    </h2>
+
+                    <p>
+                        Persentase laporan berdasarkan kategori.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="area-grafik area-pie">
+                <canvas id="grafikKategori"></canvas>
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- RINGKASAN LAPORAN -->
+    <section class="panel-ringkasan">
+
+        <div class="ringkasan-header">
+
+            <div>
+                <h2>
+                    <i class="fa-solid fa-list"></i>
+                    Ringkasan Laporan
+                </h2>
+
+                <p>
+                    Daftar laporan terbaru pada periode terpilih.
+                </p>
+            </div>
 
             <a href="daftar-laporan.php">
-                <i class="fa-solid fa-clipboard-list"></i>
-                <span>Daftar Laporan</span>
+                Lihat Semua
+                <i class="fa-solid fa-chevron-right"></i>
             </a>
 
-            <a href="kelola-laporan.php">
-                <i class="fa-solid fa-file-pen"></i>
-                <span>Kelola Laporan</span>
-            </a>
+        </div>
 
-            <a href="kategori-barang.php">
-                <i class="fa-solid fa-tags"></i>
-                <span>Kategori Barang</span>
-            </a>
 
-            <a class="aktif" href="laporan_statistik.php">
-                <i class="fa-solid fa-chart-simple"></i>
-                <span>Laporan Statistik</span>
-            </a>
+        <div class="tabel-wrap">
 
-            <a href="data_pengguna.php">
-                <i class="fa-solid fa-users"></i>
-                <span>Data Pengguna</span>
-            </a>
+            <table class="tabel-ringkasan">
 
-            <a href="../logout.php">
-                <i class="fa-solid fa-right-from-bracket"></i>
-                <span>Logout</span>
-            </a>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Barang</th>
+                        <th>Kategori</th>
+                        <th>Tipe</th>
+                        <th>Lokasi</th>
+                        <th>Status</th>
+                        <th>Tanggal</th>
+                    </tr>
+                </thead>
 
-        </nav>
+                <tbody>
 
-    </aside>
+                    <?php if (count($laporanTerbaru) > 0): ?>
 
+                        <?php $no = 1; ?>
 
-    <!-- KONTEN UTAMA -->
-    <main class="konten statistik-konten">
-
-
-        <!-- HEADER BARU -->
-        <header class="navbar statistik-navbar">
-
-            <!-- JUDUL HALAMAN -->
-            <div class="judul-halaman">
-
-                <h1>Laporan Statistik</h1>
-
-                <p>
-                    Ringkasan dan analisis laporan barang hilang
-                    dan ditemukan yang masuk ke sistem.
-                </p>
-
-            </div>
-
-
-            <!-- BAGIAN KANAN -->
-            <div class="navbar-kanan">
-
-                <!-- AKUN ADMIN -->
-                <div class="akun-admin">
-
-                    <button
-                        type="button"
-                        class="tombol-admin"
-                        id="tombolAdmin">
-
-                        <i class="fa-solid fa-circle-user"></i>
-
-                        <strong>Admin</strong>
-
-                        <span>⌄</span>
-
-                    </button>
-
-                    <div class="menu-admin" id="menuAdmin">
-
-                        <a href="../logout.php">
-                            Logout
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </header>
-
-
-
-        <!-- KARTU STATISTIK -->
-        <section class="kartu-statistik">
-
-
-            <!-- TOTAL LAPORAN -->
-            <a href="kelola-laporan.php"
-                class="stat-card biru"
-                aria-label="Lihat semua laporan">
-
-                <div class="stat-icon">
-                    <i class="fa-solid fa-clipboard-list"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <strong><?= $totalLaporan ?></strong>
-
-                    <span>Total Laporan</span>
-
-                    <small>
-                        Lihat semua laporan
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </small>
-
-                </div>
-
-            </a>
-
-
-
-            <!-- BARANG HILANG -->
-            <a href="kelola-laporan.php?tipe=Hilang"
-                class="stat-card merah"
-                aria-label="Lihat laporan barang hilang">
-
-                <div class="stat-icon">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <strong><?= $totalHilang ?></strong>
-
-                    <span>Barang Hilang</span>
-
-                    <small>
-                        Lihat laporan
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </small>
-
-                </div>
-
-            </a>
-
-
-
-            <!-- BARANG DITEMUKAN -->
-            <a href="kelola-laporan.php?tipe=Ditemukan"
-                class="stat-card hijau"
-                aria-label="Lihat laporan barang ditemukan">
-
-                <div class="stat-icon">
-                    <i class="fa-solid fa-box-open"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <strong><?= $totalDitemukan ?></strong>
-
-                    <span>Barang Ditemukan</span>
-
-                    <small>
-                        Lihat laporan
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </small>
-
-                </div>
-
-            </a>
-
-
-
-            <!-- BARANG DIKEMBALIKAN -->
-            <a href="kelola-laporan.php?status=Dikembalikan"
-                class="stat-card ungu"
-                aria-label="Lihat laporan barang dikembalikan">
-
-                <div class="stat-icon">
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
-
-                <div class="stat-info">
-
-                    <strong><?= $totalDikembalikan ?></strong>
-
-                    <span>Barang Dikembalikan</span>
-
-                    <small>
-                        Lihat laporan
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </small>
-
-                </div>
-
-            </a>
-
-        </section>
-
-
-
-
-        <!-- GRAFIK STATISTIK -->
-        <section class="stat-grid">
-
-
-            <!-- GRAFIK BULANAN -->
-            <article class="panel-stat panel-grafik-bulanan">
-
-                <div class="panel-stat-header">
-
-                    <div>
-
-                        <h2>Grafik Laporan Bulanan</h2>
-
-                        <p>Jumlah laporan berdasarkan bulan.</p>
-
-                    </div>
-
-                    <span class="ikon-panel biru-panel">
-                        <i class="fa-solid fa-chart-line"></i>
-                    </span>
-
-                </div>
-
-                <div class="area-grafik">
-
-                    <canvas id="grafikBulanan"></canvas>
-
-                </div>
-
-            </article>
-
-
-
-            <!-- GRAFIK KATEGORI -->
-            <article class="panel-stat">
-
-                <div class="panel-stat-header">
-
-                    <div>
-
-                        <h2>Statistik Kategori Barang</h2>
-
-                        <p>Perbandingan kategori barang.</p>
-
-                    </div>
-
-                    <span class="ikon-panel hijau-panel">
-                        <i class="fa-solid fa-chart-pie"></i>
-                    </span>
-
-                </div>
-
-                <div class="area-grafik area-donat">
-
-                    <canvas id="grafikKategori"></canvas>
-
-                </div>
-
-            </article>
-
-
-
-            <!-- GRAFIK STATUS -->
-            <article class="panel-stat">
-
-                <div class="panel-stat-header">
-
-                    <div>
-
-                        <h2>Status Laporan</h2>
-
-                        <p>Ringkasan status setiap laporan.</p>
-
-                    </div>
-
-                    <span class="ikon-panel ungu-panel">
-                        <i class="fa-solid fa-chart-column"></i>
-                    </span>
-
-                </div>
-
-                <div class="area-grafik">
-
-                    <canvas id="grafikStatus"></canvas>
-
-                </div>
-
-            </article>
-
-
-
-            <!-- BARANG TERATAS -->
-            <article class="panel-stat">
-
-                <div class="panel-stat-header">
-
-                    <div>
-
-                        <h2>Barang Paling Sering Dilaporkan</h2>
-
-                        <p>Lima barang dengan jumlah laporan terbanyak.</p>
-
-                    </div>
-
-                    <span class="ikon-panel jingga-panel">
-                        <i class="fa-solid fa-ranking-star"></i>
-                    </span>
-
-                </div>
-
-
-                <div class="tabel-statistik-wrap">
-
-                    <table class="tabel-statistik">
-
-                        <thead>
+                        <?php foreach ($laporanTerbaru as $laporan): ?>
 
                             <tr>
-                                <th>No</th>
-                                <th>Nama Barang</th>
-                                <th>Jumlah</th>
+
+                                <td><?= $no++ ?></td>
+
+                                <td class="nama-barang">
+                                    <?= e($laporan["nama_barang"]) ?>
+                                </td>
+
+                                <td>
+                                    <?= e($laporan["nama_kategori"] ?? "-") ?>
+                                </td>
+
+                                <td>
+                                    <?= e($laporan["tipe"]) ?>
+                                </td>
+
+                                <td>
+                                    <?= e($laporan["lokasi"]) ?>
+                                </td>
+
+                                <td>
+                                    <span class="status-badge <?= e(statusClass($laporan["status"])) ?>">
+                                        <?= e($laporan["status"]) ?>
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <?= e(date(
+                                        "d/m/Y",
+                                        strtotime($laporan["tanggal"])
+                                    )) ?>
+                                </td>
+
                             </tr>
 
-                        </thead>
+                        <?php endforeach; ?>
 
+                    <?php else: ?>
 
-                        <tbody>
+                        <tr>
+                            <td colspan="7" class="data-kosong">
+                                Belum ada laporan pada rentang tanggal ini.
+                            </td>
+                        </tr>
 
-                            <?php if (count($barangTeratas) > 0): ?>
+                    <?php endif; ?>
 
-                                <?php $no = 1; ?>
+                </tbody>
 
-                                <?php foreach ($barangTeratas as $t): ?>
+            </table>
 
-                                    <tr>
+        </div>
 
-                                        <td><?= $no++ ?></td>
+    </section>
 
-                                        <td>
-                                            <?= e($t["nama_barang"]) ?>
-                                        </td>
 
-                                        <td>
+    <!-- FOOTER -->
+    <footer class="footer-statistik">
 
-                                            <span class="jumlah-badge">
-                                                <?= (int)$t["jumlah"] ?>
-                                            </span>
+        <i class="fa-solid fa-chart-simple"></i>
 
-                                        </td>
+        Statistik diperbarui berdasarkan data laporan
+        dalam database.
 
-                                    </tr>
+    </footer>
 
-                                <?php endforeach; ?>
+</main>
 
-                            <?php else: ?>
 
-                                <tr>
+<!-- DATA GRAFIK -->
+<script>
 
-                                    <td colspan="3" class="data-kosong">
-                                        Belum ada data barang.
-                                    </td>
+// Data grafik dari PHP
+const bulanLabels = <?= json_encode(
+    $bulanLabels,
+    JSON_HEX_TAG | JSON_HEX_APOS |
+    JSON_HEX_QUOT | JSON_HEX_AMP
+) ?>;
 
-                                </tr>
+const hilangBulanan = <?= json_encode($hilangBulanan) ?>;
 
-                            <?php endif; ?>
+const ditemukanBulanan = <?= json_encode($ditemukanBulanan) ?>;
 
-                        </tbody>
+const kategoriLabels = <?= json_encode(
+    $kategoriLabels,
+    JSON_HEX_TAG | JSON_HEX_APOS |
+    JSON_HEX_QUOT | JSON_HEX_AMP
+) ?>;
 
-                    </table>
+const kategoriJumlah = <?= json_encode($kategoriJumlah) ?>;
 
-                </div>
 
-            </article>
+// GRAFIK LAPORAN BULANAN
+const elemenBulanan = document.getElementById("grafikBulanan");
 
-        </section>
+if (elemenBulanan) {
 
+    new Chart(elemenBulanan, {
 
+        type: "bar",
 
+        data: {
 
-        <!-- STATISTIK PENGGUNA -->
-        <section class="grafik-card">
+            labels: bulanLabels,
 
-            <div class="grafik-header">
+            datasets: [
 
-                <h2>Statistik Pengguna</h2>
-
-                <p>
-                    Perbandingan jumlah mahasiswa/pelapor dan admin.
-                </p>
-
-            </div>
-
-            <div class="grafik-area">
-
-                <canvas id="grafikPengguna"></canvas>
-
-            </div>
-
-        </section>
-
-
-
-
-        <!-- FOOTER -->
-        <footer class="footer-statistik">
-
-            <span>
-
-                <i class="fa-solid fa-chart-simple"></i>
-
-                Statistik diperbarui berdasarkan data laporan
-                dalam database.
-
-            </span>
-
-        </footer>
-
-
-    </main>
-
-
-
-    <!-- DATA GRAFIK DARI PHP -->
-    <script>
-
-        const bulanLabels = <?= json_encode(
-            $bulanLabels,
-            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
-        ) ?>;
-
-        const bulanData = <?= json_encode($bulanData) ?>;
-
-
-        const kategoriLabels = <?= json_encode(
-            $kategoriLabels,
-            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
-        ) ?>;
-
-        const kategoriData = <?= json_encode($kategoriData) ?>;
-
-
-        const statusLabels = <?= json_encode(
-            $statusLabels,
-            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
-        ) ?>;
-
-        const statusData = <?= json_encode($statusData) ?>;
-
-
-
-        // GRAFIK LAPORAN BULANAN
-        new Chart(document.getElementById("grafikBulanan"), {
-
-            type: "line",
-
-            data: {
-
-                labels: bulanLabels,
-
-                datasets: [{
-
-                    label: "Jumlah Laporan",
-
-                    data: bulanData,
-
-                    borderColor: "#3978d5",
-
-                    backgroundColor: "rgba(57, 120, 213, 0.12)",
-
-                    fill: true,
-
-                    tension: 0.4,
-
-                    borderWidth: 3,
-
-                    pointRadius: 4,
-
-                    pointBackgroundColor: "#3978d5"
-
-                }]
-
-            },
-
-            options: {
-
-                responsive: true,
-
-                maintainAspectRatio: false,
-
-                plugins: {
-
-                    legend: {
-                        display: false
-                    }
-
+                {
+                    label: "Hilang",
+                    data: hilangBulanan,
+                    backgroundColor: "#3988df",
+                    borderRadius: 3
                 },
 
-                scales: {
+                {
+                    label: "Ditemukan",
+                    data: ditemukanBulanan,
+                    backgroundColor: "#55b98e",
+                    borderRadius: 3
+                }
 
-                    y: {
+            ]
 
-                        beginAtZero: true,
+        },
 
-                        ticks: {
-                            precision: 0
-                        }
+        options: {
 
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                },
+
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+// GRAFIK KATEGORI BARANG
+const elemenKategori = document.getElementById("grafikKategori");
+
+if (elemenKategori) {
+
+    new Chart(elemenKategori, {
+
+        type: "pie",
+
+        data: {
+
+            labels: kategoriLabels,
+
+            datasets: [{
+
+                data: kategoriJumlah,
+
+                backgroundColor: [
+                    "#69a8e8",
+                    "#8fd3bd",
+                    "#ffbd91",
+                    "#c6b3e9",
+                    "#f18b9a",
+                    "#83c8d1"
+                ],
+
+                borderColor: "#ffffff",
+                borderWidth: 2
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    position: "right",
+
+                    labels: {
+                        usePointStyle: true,
+                        padding: 14,
+                        boxWidth: 9
                     }
 
                 }
 
             }
 
-        });
+        }
 
+    });
 
+}
 
 
-        // GRAFIK KATEGORI BARANG
-        new Chart(document.getElementById("grafikKategori"), {
+// MENU ADMIN
+const tombolAdmin = document.getElementById("tombolAdmin");
+const menuAdmin = document.getElementById("menuAdmin");
 
-            type: "doughnut",
+if (tombolAdmin && menuAdmin) {
 
-            data: {
+    tombolAdmin.addEventListener("click", () => {
+        menuAdmin.classList.toggle("show");
+    });
 
-                labels: kategoriLabels,
+    document.addEventListener("click", (event) => {
 
-                datasets: [{
+        if (
+            !tombolAdmin.contains(event.target) &&
+            !menuAdmin.contains(event.target)
+        ) {
+            menuAdmin.classList.remove("show");
+        }
 
-                    data: kategoriData,
+    });
 
-                    backgroundColor: [
+}
 
-                        "#3978d5",
-                        "#39b98a",
-                        "#f2a541",
-                        "#9065d8",
-                        "#e66b75",
-                        "#55b9c9",
-                        "#8295ad"
 
-                    ],
+// VALIDASI RENTANG TANGGAL
+const mulaiInput = document.getElementById("mulai");
+const akhirInput = document.getElementById("akhir");
 
-                    borderWidth: 2,
+if (mulaiInput && akhirInput) {
 
-                    borderColor: "#ffffff"
+    mulaiInput.addEventListener("change", () => {
+        akhirInput.min = mulaiInput.value;
+    });
 
-                }]
+    akhirInput.addEventListener("change", () => {
+        mulaiInput.max = akhirInput.value;
+    });
 
-            },
+}
 
-            options: {
-
-                responsive: true,
-
-                maintainAspectRatio: false,
-
-                plugins: {
-
-                    legend: {
-
-                        position: "bottom",
-
-                        labels: {
-
-                            usePointStyle: true,
-
-                            padding: 15
-
-                        }
-
-                    }
-
-                },
-
-                cutout: "65%"
-
-            }
-
-        });
-
-
-
-
-        // GRAFIK STATUS LAPORAN
-        new Chart(document.getElementById("grafikStatus"), {
-
-            type: "bar",
-
-            data: {
-
-                labels: statusLabels,
-
-                datasets: [{
-
-                    label: "Jumlah Laporan",
-
-                    data: statusData,
-
-                    backgroundColor: [
-
-                        "#3978d5",
-                        "#39b98a",
-                        "#f2a541",
-                        "#9065d8"
-
-                    ],
-
-                    borderRadius: 7,
-
-                    borderSkipped: false
-
-                }]
-
-            },
-
-            options: {
-
-                indexAxis: "y",
-
-                responsive: true,
-
-                maintainAspectRatio: false,
-
-                plugins: {
-
-                    legend: {
-                        display: false
-                    }
-
-                },
-
-                scales: {
-
-                    x: {
-
-                        beginAtZero: true,
-
-                        ticks: {
-                            precision: 0
-                        }
-
-                    }
-
-                }
-
-            }
-
-        });
-
-    </script>
-
+</script>
 
 </body>
 </html>

@@ -1,88 +1,124 @@
 /* =====================================
-   DASAR HALAMAN
+   HALAMAN LAPORAN STATISTIK
 ===================================== */
 
 .statistik-konten {
-    min-height: 100vh;
-    padding: 12px 16px;
-    box-sizing: border-box;
-    background: #f7faff;
+    padding: 22px 26px 28px;
+    min-width: 0;
+    background: #f5f7fb;
 }
+
+.statistik-navbar {
+    margin-bottom: 18px;
+}
+
+.statistik-navbar .judul-halaman h1 {
+    margin: 0 0 5px;
+    color: #17243d;
+    font-size: 25px;
+}
+
+.statistik-navbar .judul-halaman p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+}
+
 
 /* =====================================
-   HEADER ADMIN
+   FILTER PERIODE
 ===================================== */
 
-.statistik-konten > .admin-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    min-height: 65px;
-    padding: 8px 16px;
-    margin: 0 0 20px;
-    box-sizing: border-box;
-    background: #f5f7fc;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
+.filter-periode {
+    background: #fff;
+    border: 1px solid #dce4ef;
+    border-radius: 9px;
+    padding: 12px 15px 9px;
+    margin-bottom: 17px;
+    box-shadow: 0 2px 8px rgba(25, 48, 80, .035);
 }
 
-.judul-statistik {
+.form-periode {
     display: flex;
     align-items: center;
-    flex: 1;
-    margin: 0;
+    flex-wrap: wrap;
+    gap: 9px;
 }
 
-.judul-statistik h1 {
-    margin: 0 0 4px;
-    color: #17365d;
-    font-size: 23px;
+.form-periode > label {
+    color: #26344d;
     font-weight: 700;
+    font-size: 13px;
+    margin-right: 3px;
 }
 
-.judul-statistik p {
-    margin: 0;
-    color: #687e9b;
-    font-size: 12px;
-}
-
-.statistik-konten .navbar-kanan {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-}
-
-.statistik-konten .tombol-notifikasi {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    background: transparent;
-    color: #17365d;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-.statistik-konten .tombol-admin {
+.input-tanggal {
+    height: 37px;
     display: flex;
     align-items: center;
     gap: 8px;
-    border: none;
+    padding: 0 10px;
+    border: 1px solid #d6dfeb;
+    border-radius: 6px;
+    background: #fff;
+    color: #60718b;
+}
+
+.input-tanggal input {
+    border: 0;
+    outline: 0;
+    color: #27364f;
+    font: inherit;
+    font-size: 12px;
     background: transparent;
-    color: #17365d;
-    font-size: 13px;
+    min-width: 125px;
+}
+
+.pemisah-tanggal {
+    color: #75839a;
+    font-size: 12px;
+}
+
+.btn-filter,
+.btn-reset {
+    height: 37px;
+    border: 0;
+    border-radius: 6px;
+    padding: 0 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
 }
 
-.statistik-konten .tombol-admin i {
-    font-size: 24px;
+.btn-filter {
+    color: #fff;
+    background: #397bc4;
 }
 
-.statistik-konten .tombol-admin strong {
-    font-weight: 700;
+.btn-filter:hover {
+    background: #2869b0;
 }
+
+.btn-reset {
+    color: #52627a;
+    background: #edf2f8;
+}
+
+.btn-reset:hover {
+    background: #e1e9f3;
+}
+
+.keterangan-periode {
+    margin: 7px 0 0;
+    color: #8793a5;
+    font-size: 11px;
+}
+
 
 /* =====================================
    KARTU STATISTIK
@@ -91,261 +127,312 @@
 .kartu-statistik {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 22px;
+    gap: 13px;
+    margin-bottom: 15px;
 }
 
 .stat-card {
-    position: relative;
+    min-height: 94px;
+    padding: 15px 16px;
     display: flex;
     align-items: center;
-    gap: 15px;
-    min-height: 115px;
-    padding: 20px;
-    box-sizing: border-box;
-    border: 1px solid #e4ebf3;
-    border-top: 4px solid transparent;
-    border-radius: 13px;
-    background: #ffffff;
-    box-shadow: 0 3px 12px rgba(30, 64, 100, 0.04);
-    transition: transform 0.2s, box-shadow 0.2s;
+    gap: 13px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #17243d;
+    transition: transform .18s ease,
+                box-shadow .18s ease;
 }
 
 .stat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px rgba(30, 64, 100, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(30, 50, 80, .09);
 }
 
 .stat-card.biru {
-    border-top-color: #3978d5;
-}
-
-.stat-card.merah {
-    border-top-color: #e66b75;
+    background: #e5f0ff;
+    border-color: #c9def9;
 }
 
 .stat-card.hijau {
-    border-top-color: #39b98a;
+    background: #e8f7f0;
+    border-color: #ccebdc;
 }
 
 .stat-card.ungu {
-    border-top-color: #9065d8;
+    background: #f0eaff;
+    border-color: #ded2fb;
+}
+
+.stat-card.jingga {
+    background: #fff0e5;
+    border-color: #f6ddca;
 }
 
 .stat-icon {
-    width: 49px;
-    height: 49px;
-    flex: 0 0 49px;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
     display: grid;
     place-items: center;
-    border-radius: 12px;
-    font-size: 21px;
+    font-size: 25px;
 }
 
 .biru .stat-icon {
-    background: #e8f1ff;
-    color: #3978d5;
-}
-
-.merah .stat-icon {
-    background: #ffebed;
-    color: #e66b75;
+    color: #4e80ba;
 }
 
 .hijau .stat-icon {
-    background: #e2f8ee;
-    color: #39a97f;
+    color: #4eae89;
 }
 
 .ungu .stat-icon {
-    background: #f0eaff;
-    color: #9065d8;
+    color: #8766cf;
+}
+
+.jingga .stat-icon {
+    color: #dc8958;
 }
 
 .stat-info {
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-}
-
-.stat-info strong {
-    color: #17365d;
-    font-size: 28px;
-    line-height: 1;
-    font-weight: 700;
+    gap: 3px;
 }
 
 .stat-info span {
-    color: #687e9b;
-    font-size: 13px;
+    font-size: 12px;
+    color: #27364e;
 }
 
+.stat-info strong {
+    font-size: 27px;
+    line-height: 1.05;
+    color: #17243d;
+}
+
+.stat-info small {
+    font-size: 10px;
+    color: #52627a;
+}
+
+
 /* =====================================
-   GRID GRAFIK
+   GRAFIK STATISTIK
 ===================================== */
 
 .stat-grid {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 18px;
-    align-items: stretch;
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(300px, .9fr);
+    gap: 14px;
+    margin-bottom: 15px;
 }
 
-.panel-stat {
+.panel-stat,
+.panel-ringkasan {
+    background: #fff;
+    border: 1px solid #dce4ef;
+    border-radius: 9px;
+    padding: 14px 15px;
     min-width: 0;
-    padding: 20px;
-    box-sizing: border-box;
-    border: 1px solid #e3eaf2;
-    border-radius: 15px;
-    background: #ffffff;
-    box-shadow: 0 3px 12px rgba(30, 64, 100, 0.035);
+    box-shadow: 0 2px 8px rgba(25, 48, 80, .025);
 }
 
-.panel-stat-header {
+.panel-stat-header,
+.ringkasan-header {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 17px;
+    align-items: flex-start;
+    gap: 12px;
 }
 
-.panel-stat-header h2 {
-    margin: 0 0 6px;
-    color: #17365d;
-    font-size: 17px;
+.panel-stat-header h2,
+.ringkasan-header h2 {
+    margin: 0;
+    color: #1c2b45;
+    font-size: 15px;
     font-weight: 700;
 }
 
-.panel-stat-header p {
-    margin: 0;
-    color: #8291a5;
+.panel-stat-header h2 i,
+.ringkasan-header h2 i {
+    color: #526b8b;
+    margin-right: 5px;
+}
+
+.panel-stat-header p,
+.ringkasan-header p {
+    margin: 5px 0 0;
+    color: #8793a5;
     font-size: 11px;
 }
 
-.ikon-panel {
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    font-size: 16px;
+.legenda-grafik {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 2px;
+    white-space: nowrap;
+    color: #4a5870;
+    font-size: 10px;
 }
 
-.biru-panel {
-    background: #e8f1ff;
-    color: #3978d5;
+.legenda-grafik span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
 }
 
-.hijau-panel {
-    background: #e2f8ee;
-    color: #39a97f;
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
 }
 
-.ungu-panel {
-    background: #f0eaff;
-    color: #9065d8;
+.dot-biru {
+    background: #3988df;
 }
 
-.jingga-panel {
-    background: #fff1df;
-    color: #e49a37;
+.dot-hijau {
+    background: #55b98e;
 }
-
-/* =====================================
-   AREA GRAFIK
-===================================== */
 
 .area-grafik {
     position: relative;
-    width: 100%;
-    height: 245px;
+    height: 215px;
+    margin-top: 12px;
 }
 
-.area-donat {
-    height: 245px;
-    max-width: 100%;
+.area-pie {
+    height: 215px;
 }
+
 
 /* =====================================
-   TABEL BARANG TERATAS
+   TABEL RINGKASAN
 ===================================== */
 
-.tabel-statistik-wrap {
-    width: 100%;
+.panel-ringkasan {
+    padding: 13px 14px 0;
+}
+
+.ringkasan-header {
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.ringkasan-header a {
+    color: #365f99;
+    background: #f0f5fc;
+    border: 1px solid #d9e4f2;
+    border-radius: 5px;
+    padding: 6px 9px;
+    font-size: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ringkasan-header a:hover {
+    background: #e5eef9;
+}
+
+.tabel-wrap {
     overflow-x: auto;
 }
 
-.tabel-statistik {
+.tabel-ringkasan {
     width: 100%;
     border-collapse: collapse;
+    min-width: 680px;
+    font-size: 11px;
+}
+
+.tabel-ringkasan th {
+    padding: 10px 9px;
     text-align: left;
-}
-
-.tabel-statistik th {
-    padding: 13px 12px;
-    background: #edf4fc;
-    color: #38536d;
-    font-size: 12px;
+    color: #25344d;
     font-weight: 700;
-    border-bottom: 1px solid #dce6f2;
+    background: #f0f4fa;
+    border: 1px solid #dce4ef;
 }
 
-.tabel-statistik td {
-    padding: 15px 12px;
-    color: #405777;
-    font-size: 12px;
-    border-bottom: 1px solid #e8edf3;
+.tabel-ringkasan td {
+    padding: 9px;
+    color: #334158;
+    border: 1px solid #e0e6ef;
 }
 
-.tabel-statistik tbody tr:nth-child(even) {
+.tabel-ringkasan tbody tr:hover {
     background: #f8faff;
 }
 
-.tabel-statistik tbody tr:hover {
-    background: #edf5ff;
+.tabel-ringkasan .nama-barang {
+    font-weight: 600;
+    color: #263650;
 }
 
-.tabel-statistik tbody tr:last-child td {
-    border-bottom: none;
-}
 
-.jumlah-badge {
+/* =====================================
+   STATUS LAPORAN
+===================================== */
+
+.status-badge {
     display: inline-block;
-    min-width: 25px;
-    padding: 5px 9px;
-    border-radius: 7px;
-    background: #e8f1ff;
-    color: #2866bc;
-    font-weight: 700;
-    text-align: center;
+    border-radius: 12px;
+    padding: 3px 9px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.status-badge.aktif {
+    background: #dcecff;
+    color: #2563a6;
+}
+
+.status-badge.cocok {
+    background: #dff5e9;
+    color: #247b56;
+}
+
+.status-badge.selesai {
+    background: #e8edf5;
+    color: #45536a;
+}
+
+.status-badge.netral {
+    background: #f0f1f4;
+    color: #596579;
 }
 
 .data-kosong {
     text-align: center;
-    color: #8291a5 !important;
+    padding: 22px !important;
+    color: #8490a2 !important;
 }
+
 
 /* =====================================
    FOOTER
 ===================================== */
 
 .footer-statistik {
-    display: flex;
-    align-items: center;
-    margin-top: 18px;
-    padding: 14px 2px;
-    color: #8291a5;
+    padding: 15px 3px 0;
+    color: #8490a2;
     font-size: 11px;
 }
 
 .footer-statistik i {
-    margin-right: 7px;
-    color: #3978d5;
+    margin-right: 5px;
 }
 
+
 /* =====================================
-   RESPONSIVE TABLET
+   RESPONSIVE LAPTOP DAN TABLET
 ===================================== */
 
 @media (max-width: 1100px) {
@@ -355,66 +442,37 @@
     }
 
     .stat-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
     }
 
 }
 
+
 /* =====================================
-   RESPONSIVE MOBILE
+   RESPONSIVE HP
 ===================================== */
 
-@media (max-width: 700px) {
+@media (max-width: 650px) {
 
     .statistik-konten {
-        padding: 10px;
-    }
-
-    .statistik-konten > .admin-header {
-        padding: 8px 4px;
-        min-height: 60px;
-        margin-bottom: 15px;
-    }
-
-    .judul-statistik h1 {
-        font-size: 19px;
-    }
-
-    .judul-statistik p {
-        font-size: 10px;
-    }
-
-    .statistik-konten .navbar-kanan {
-        gap: 12px;
-    }
-
-    .statistik-konten .tombol-notifikasi {
-        font-size: 18px;
-    }
-
-    .statistik-konten .tombol-admin {
-        font-size: 11px;
-    }
-
-    .statistik-konten .tombol-admin i {
-        font-size: 21px;
+        padding: 15px 12px 22px;
     }
 
     .kartu-statistik {
-        gap: 10px;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
     }
 
     .stat-card {
-        min-height: 95px;
-        padding: 12px;
-        gap: 9px;
+        padding: 11px 9px;
+        gap: 7px;
+        min-height: 83px;
     }
 
     .stat-icon {
-        width: 38px;
-        height: 38px;
-        flex-basis: 38px;
-        font-size: 16px;
+        width: 31px;
+        flex-basis: 31px;
+        font-size: 20px;
     }
 
     .stat-info strong {
@@ -425,164 +483,267 @@
         font-size: 10px;
     }
 
-    .stat-grid {
-        grid-template-columns: 1fr;
-        gap: 13px;
+    .stat-info small {
+        font-size: 9px;
     }
 
-    .panel-stat {
-        padding: 15px;
+    .form-periode {
+        align-items: stretch;
     }
 
-    .panel-stat-header h2 {
-        font-size: 15px;
+    .form-periode > label {
+        width: 100%;
+    }
+
+    .input-tanggal {
+        flex: 1 1 100%;
+    }
+
+    .input-tanggal input {
+        width: 100%;
+    }
+
+    .pemisah-tanggal {
+        display: none;
+    }
+
+    .btn-filter,
+    .btn-reset {
+        flex: 1;
+    }
+
+    .panel-stat-header {
+        flex-direction: column;
+    }
+
+    .legenda-grafik {
+        padding-top: 0;
     }
 
     .area-grafik {
-        height: 220px;
+        height: 200px;
     }
 
 }
+
 
 /* =====================================
-   RESPONSIVE LAYAR SANGAT KECIL
+   PERBAIKAN FINAL LAPORAN STATISTIK
 ===================================== */
 
-@media (max-width: 400px) {
-
-    .kartu-statistik {
-        grid-template-columns: 1fr;
-    }
-
-    .stat-card {
-        min-height: 85px;
-    }
-
+/* Area konten */
+.statistik-konten {
+    display: block !important;
+    min-width: 0;
+    width: auto;
+    padding: 22px 26px 28px !important;
+    background: #f5f7fb !important;
+    overflow-x: hidden;
 }
 
-/* =====================================
-   KARTU STATISTIK INTERAKTIF
-===================================== */
-
-.kartu-statistik .stat-card {
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
-    transition: transform 0.2s ease,
-                box-shadow 0.2s ease;
-}
-
-.kartu-statistik .stat-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 22px rgba(30, 64, 100, 0.12);
-}
-
-.kartu-statistik .stat-card:active {
-    transform: scale(0.98);
-}
-
-.stat-info small {
-    display: inline-block;
-    margin-top: 5px;
-    color: #3978d5;
-    font-size: 10px;
-    font-weight: 600;
-}
-
-.stat-info small i {
-    margin-left: 3px;
-    transition: transform 0.2s;
-}
-
-.stat-card:hover .stat-info small i {
-    transform: translateX(4px);
-}
-
-.stat-card:focus-visible {
-    outline: 3px solid #3978d5;
-    outline-offset: 3px;
-}
-
-
-/* HEADER LAPORAN STATISTIK */
+/* Header halaman */
 .statistik-navbar {
-    display: flex;
+    display: flex !important;
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    height: 75px;
-    min-height: 75px;
-    padding: 8px 20px !important;
-    margin-bottom: 8px;
-    box-sizing: border-box;
+    margin-bottom: 18px;
+    background: #f7f9fc !important;
 }
 
-/* JUDUL */
-.statistik-navbar .judul-halaman h1 {
-    font-size: 21px;
-    font-weight: 700;
-    margin: 0 0 3px;
-    color: #111827;
+/* Filter tanggal */
+.filter-periode {
+    display: block !important;
+    width: 100%;
+    background: #fff !important;
+    border: 1px solid #dce4ef !important;
+    border-radius: 9px;
+    padding: 12px 15px !important;
+    margin-bottom: 17px;
 }
 
-/* DESKRIPSI */
-.statistik-navbar .judul-halaman p {
-    font-size: 12px;
-    margin: 0;
-    line-height: 1.3;
-    color: #718096;
-}
-
-/* BAGIAN KANAN */
-.statistik-navbar .navbar-kanan {
-    display: flex;
+.form-periode {
+    display: flex !important;
     align-items: center;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 9px;
 }
 
-.statistik-navbar .tombol-admin {
-    font-size: 13px;
+.input-tanggal {
+    display: flex !important;
+    align-items: center;
+    flex: 0 0 auto;
+    min-width: 160px;
+    height: 37px;
 }
 
-/* RESPONSIVE */
-@media (max-width: 600px) {
-    .statistik-navbar {
-        height: auto;
-        min-height: 70px;
-        padding: 8px 12px !important;
+.input-tanggal input[type="date"] {
+    display: block !important;
+    width: 145px !important;
+    min-width: 125px !important;
+    height: 34px;
+    padding: 3px 5px;
+    border: 0 !important;
+    background: transparent !important;
+    color: #27364f !important;
+    font-size: 12px;
+    opacity: 1 !important;
+}
+
+/* Tombol filter */
+.btn-filter {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #397bc4 !important;
+    color: #fff !important;
+}
+
+/* Empat kartu statistik */
+.kartu-statistik {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 13px;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.kartu-statistik .stat-card {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center;
+    min-width: 0;
+    min-height: 94px;
+    padding: 15px 16px;
+    border-radius: 9px;
+    text-decoration: none;
+    border-top: 1px solid transparent !important;
+}
+
+.stat-card.biru {
+    background: #e5f0ff !important;
+    border: 1px solid #c9def9 !important;
+}
+
+.stat-card.hijau {
+    background: #e8f7f0 !important;
+    border: 1px solid #ccebdc !important;
+}
+
+.stat-card.ungu {
+    background: #f0eaff !important;
+    border: 1px solid #ded2fb !important;
+}
+
+.stat-card.jingga {
+    background: #fff0e5 !important;
+    border: 1px solid #f6ddca !important;
+}
+
+.stat-info {
+    display: flex !important;
+    flex-direction: column;
+}
+
+.stat-info strong {
+    color: #17243d !important;
+}
+
+/* Area grafik */
+.stat-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, .9fr) !important;
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.panel-stat {
+    display: block !important;
+    min-width: 0;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #fff !important;
+}
+
+.area-grafik {
+    display: block !important;
+    position: relative;
+    width: 100%;
+    height: 215px;
+}
+
+.area-grafik canvas {
+    display: block !important;
+    max-width: 100%;
+}
+
+/* Tabel ringkasan */
+.panel-ringkasan {
+    display: block !important;
+    width: 100%;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #fff !important;
+}
+
+.tabel-wrap {
+    display: block !important;
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabel-ringkasan {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+}
+
+.tabel-ringkasan th {
+    background: #f0f4fa !important;
+}
+
+/* Footer */
+.footer-statistik {
+    display: block;
+    width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+    .kartu-statistik {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 
-    .statistik-navbar .judul-halaman h1 {
-        font-size: 19px;
-    }
-
-    .statistik-navbar .judul-halaman p {
-        font-size: 11px;
+    .stat-grid {
+        grid-template-columns: 1fr !important;
     }
 }
 
-/* PERKECIL IKON NOTIFIKASI DAN LOGO ADMIN */
+/* HP */
+@media (max-width: 650px) {
+    .statistik-konten {
+        padding: 15px 12px 22px !important;
+    }
 
-.statistik-navbar .tombol-notifikasi i {
-    font-size: 17px !important;
-}
+    .kartu-statistik {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
 
-.statistik-navbar .tombol-admin i {
-    font-size: 22px !important;
-}
+    .stat-grid {
+        grid-template-columns: 1fr !important;
+    }
 
-/* Ukuran tombol */
-.statistik-navbar .tombol-notifikasi {
-    padding: 5px;
-}
+    .form-periode {
+        align-items: stretch;
+    }
 
-.statistik-navbar .tombol-admin {
-    gap: 7px;
-    padding: 5px;
-    font-size: 13px;
-}
+    .input-tanggal {
+        width: 100%;
+    }
 
-/* Jarak antar elemen */
-.statistik-navbar .navbar-kanan {
-    gap: 15px;
+    .input-tanggal input[type="date"] {
+        width: 100% !important;
+    }
 }
