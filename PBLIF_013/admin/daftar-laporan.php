@@ -136,24 +136,12 @@ function e($value) {
                 <button
                     type="button"
                     class="tombol-admin"
-                    id="tombolAdmin"
-                >
+                    id="tombolAdmin">
                     <i class="fa-solid fa-circle-user"></i>
-
                     <strong>Admin</strong>
-
-                    <span>⌄</span>
                 </button>
-
-                <!-- Menu akun admin -->
-                <div class="menu-admin" id="menuAdmin">
-                    <a href="../logout.php">Logout</a>
-                </div>
-
             </div>
-
         </div>
-
     </header>
 
     <!-- Filter laporan berdasarkan kategori -->

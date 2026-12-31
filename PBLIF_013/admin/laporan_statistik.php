@@ -225,7 +225,6 @@ foreach ($kategoriData as $row) {
     $kategoriLabels[] = $row["nama_kategori"];
     $kategoriJumlah[] = (int)$row["jumlah"];
 }
-
 ?>
 
 <!DOCTYPE html>
@@ -322,27 +321,15 @@ foreach ($kategoriData as $row) {
         </div>
 
         <div class="navbar-kanan">
-
             <div class="akun-admin">
-
                 <button type="button"
                     class="tombol-admin"
                     id="tombolAdmin">
-
                     <i class="fa-solid fa-circle-user"></i>
                     <strong>Admin</strong>
-                    <span>⌄</span>
-
                 </button>
-
-                <div class="menu-admin" id="menuAdmin">
-                    <a href="../logout.php">Logout</a>
-                </div>
-
             </div>
-
         </div>
-
     </header>
 
 

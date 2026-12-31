@@ -207,29 +207,16 @@ function e($value) {
         </section>
 
         <div class="navbar-kanan">
-
-    
             <div class="akun-admin">
-
                 <button
                     type="button"
                     class="tombol-admin"
                     id="tombolAdmin">
-
                     <i class="fa-solid fa-circle-user"></i>
                     <strong>Admin</strong>
-                    <span>⌄</span>
-
                 </button>
-
-                <div class="menu-admin" id="menuAdmin">
-                    <a href="../logout.php">Logout</a>
-                </div>
-
             </div>
-
         </div>
-
     </header>
 
     <!-- PANEL LAPORAN -->
@@ -432,21 +419,14 @@ function e($value) {
                                             type="submit"
                                             class="btn-hapus-laporan"
                                             title="Hapus laporan">
-
                                             <i class="fa-solid fa-trash"></i>
-
                                         </button>
-
                                     </form>
-
                                 </td>
-
                             </tr>
 
                         <?php endwhile; ?>
-
                     <?php else: ?>
-
                         <tr>
                             <td colspan="9" style="text-align:center;">
                                 Belum ada laporan.
@@ -454,16 +434,12 @@ function e($value) {
                         </tr>
 
                     <?php endif; ?>
-
                 </tbody>
-
             </table>
-
         </div>
 
         <!-- FOOTER -->
         <footer class="footer-laporan">
-
             <span>
                 Menampilkan <?= mysqli_num_rows($queryLaporan) ?> laporan
             </span>
@@ -472,11 +448,8 @@ function e($value) {
                 class="pagination-laporan"
                 id="paginationLaporan">
             </div>
-
         </footer>
-
     </section>
-
 </main>
 
 <!-- MODAL TAMBAH DAN EDIT -->
@@ -489,7 +462,6 @@ function e($value) {
         aria-labelledby="judulModalLaporan">
 
         <header>
-
             <h2 id="judulModalLaporan">
                 Tambah Laporan
             </h2>
@@ -498,11 +470,8 @@ function e($value) {
                 type="button"
                 id="tutupModalLaporan"
                 aria-label="Tutup">
-
                 &times;
-
             </button>
-
         </header>
 
         <form

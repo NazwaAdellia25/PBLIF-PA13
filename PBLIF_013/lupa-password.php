@@ -27,14 +27,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if (!$user) {
             $error = "Username admin tidak ditemukan.";
         } else {
-            // Sesuaikan dengan format penyimpanan password di login.php kamu saat ini.
-            // Jika login.php memakai password_verify(), ganti baris bawah menjadi:
-            // $passwordSimpan = password_hash($passwordBaru, PASSWORD_DEFAULT);
             $passwordSimpan = $passwordBaru;
-
             $updateStmt = mysqli_prepare($conn, "UPDATE users SET password = ? WHERE id_user = ?");
             mysqli_stmt_bind_param($updateStmt, "si", $passwordSimpan, $user["id_user"]);
-
             if (mysqli_stmt_execute($updateStmt)) {
                 $success = "Password berhasil diperbarui. Silakan login kembali.";
             } else {

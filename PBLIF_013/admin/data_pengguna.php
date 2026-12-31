@@ -137,15 +137,11 @@ $persenAdmin = $totalPengguna > 0
             </div>
 
             <div class="header-kanan">
-
                 <div class="akun-admin">
                     <i class="fa-solid fa-circle-user"></i>
                     <strong>Admin</strong>
-                    <span>⌄</span>
                 </div>
-
             </div>
-
         </header>
 
         <!-- RINGKASAN PENGGUNA -->

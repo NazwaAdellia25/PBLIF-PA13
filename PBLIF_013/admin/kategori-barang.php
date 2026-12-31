@@ -163,26 +163,15 @@ if (isset($_GET["pesan"])) {
             </p>
 
         </section>
-
-        <!-- Notifikasi dan akun admin di sebelah kanan -->
         <div class="navbar-kanan">
-
             <div class="akun-admin">
-
                 <button
                     type="button"
                     class="tombol-admin"
-                    id="tombolAdmin"
-                >
+                    id="tombolAdmin">
                     <i class="fa-solid fa-circle-user"></i>
-
                     <strong>Admin</strong>
-                    <span>⌄</span>
                 </button>
-                <!-- Menu akun admin -->
-                <div class="menu-admin" id="menuAdmin">
-                    <a href="../logout.php">Logout</a>
-                </div>
             </div>
         </div>
     </header>
@@ -190,7 +179,10 @@ if (isset($_GET["pesan"])) {
 <section class="kontainer-kategori">
     <div class="bagian-atas">
         <div><h2>Daftar Kategori Barang</h2><p>Kelola kategori untuk laporan kehilangan dan penemuan barang.</p></div>
-        <button type="button" class="tombol-tambah" id="tombolTambah"><i class="fa-solid fa-plus"></i> Tambah Kategori</button>
+        <button type="button"
+         class="tombol-tambah" 
+         id="tombolTambah">
+         <i class="fa-solid fa-plus"></i> Tambah Kategori</button>
     </div>
     <?php if ($pesan !== ""): ?>
     <div class="notifikasi-toast <?= htmlspecialchars($jenisPesan) ?>" id="notifikasiToast" role="status" aria-live="polite">
